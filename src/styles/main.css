@@ -86,7 +86,6 @@ button {
   font-size: var(--label-size);
   font-weight: var(--label-weight);
   line-height: var(--line-height-heading);
-  text-transform: uppercase;
 }
 
 /* The base surface is already surface-card, so hover uses the muted variant. */
@@ -166,14 +165,13 @@ button {
 .view-tab {
   flex: 1 1 0;
   min-width: 0;
-  padding: var(--space-3) var(--space-1);
+  padding: var(--space-3) var(--space-2);
   border-radius: var(--radius-sm);
   background: transparent;
   font-size: var(--label-size);
   font-weight: var(--label-weight);
   line-height: var(--line-height-heading);
   text-align: center;
-  text-transform: uppercase;
 }
 
 .view-tab:hover {
@@ -226,7 +224,6 @@ button {
   font-size: var(--label-size);
   font-weight: var(--label-weight);
   line-height: var(--line-height-heading);
-  text-transform: uppercase;
 }
 
 .badge {
@@ -237,7 +234,6 @@ button {
   font-size: var(--label-size);
   font-weight: var(--label-weight);
   line-height: var(--line-height-heading);
-  text-transform: uppercase;
 }
 
 .next-lesson-card__main {
@@ -449,10 +445,6 @@ button {
 
   .group-select {
     order: 1;
-  }
-
-  .view-tab {
-    padding-inline: var(--space-2);
   }
 
   .main {

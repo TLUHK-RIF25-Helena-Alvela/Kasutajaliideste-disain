@@ -9,8 +9,7 @@ Värvidega peab veel veidi katsetama. Kindlasti tahan HK rohelist veidi kasutada
 
 Suunas A oli tundinde vahel märgitud ka vahetunni aeg. Suunda B ma seda hetkel sisse ei pannud. Eeldus, et kasutaja suudab selle ise välja mõelda.
 
-
-## Vanad otsused, mis ei kehti. 
+## Vanad otsused, mis ei kehti.
 
 ## 2026-11-12 – Päevavaade on avavaade
 
@@ -81,7 +80,7 @@ Suunas A oli tundinde vahel märgitud ka vahetunni aeg. Suunda B ma seda hetkel 
   Tulevad moodboardist ja TLÜ enda visuaalsest identiteedist. Punane on rõhuvärv, roheline "täna" sildile, heledam hall taustaks ja tumedam hall põhi kirjaks. Üldpilt peaks jääma rahulik ja neutraalne.
 
 - Font:
-  Inter - kuna see on hästi loetav, neutraalne ja klassikaline ning toetab täpitähti. Üks font kogu lehel. Suurus ja kaalud lisavad hierarhia.
+  Inter - kuna see on hästi loetav, neutraalne ja klassikaline ning toetab täpitähti. Üks font kogu lehel. Suurus ja kaalud lisavad hierarhia. Muutsin suurtähed siltidel väiketähtedeks, et parandada loetavust ja oleks rahulikum üldpilt.
 
 - Tüpograafia skaala:
   12 / 14 / 16 / 20 / 24 / 32 / 48 – klassikaline skaala, mille astmed on selgelt eristuvad.
