@@ -47,7 +47,7 @@
         <button class="view-tab view-tab--active" type="button" data-view="today" aria-current="page">Täna</button>
         <button class="view-tab" type="button" data-view="tomorrow">Homme</button>
         <button class="view-tab" type="button" data-view="week">Nädal</button>
-        <button class="view-tab" type="button" aria-disabled="true">Kuu</button>
+        <button class="view-tab" type="button" data-view="month">Kuu</button>
       </nav>
     </header>
 
@@ -120,6 +120,11 @@
       </div>
 
       <div class="week" data-field="week" hidden></div>
+
+      <div class="main__month" data-field="month-view" hidden>
+        <div class="month" data-field="month"></div>
+        <div class="main__selected-day" data-field="selected-day"></div>
+      </div>
     </main>
 
     <template id="lesson-card-template">

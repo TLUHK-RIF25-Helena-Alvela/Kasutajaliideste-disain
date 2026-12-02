@@ -2,7 +2,7 @@
 
 Repository for subject Kasutajaliideste-disain
 
-TLÜ Haapsalu kolledži tunniplaani uus kasutajaliides (kujundussuund B): RIF 2 päeva- ja nädala vaade päris tunniplaani andmetega.
+TLÜ Haapsalu kolledži tunniplaani uus kasutajaliides (kujundussuund B): RIF 2 päeva-, nädala- ja kuu vaade päris tunniplaani andmetega.
 
 [Figma link lähteinfo jms](https://www.figma.com/design/NyhcnRRWZcO9afyvJfg2Wk/HK-tunniplaan?node-id=1-2&t=VpyIZifrB1K7Gf7c-1)
 
@@ -35,7 +35,7 @@ Skript laeb kolledži tunniplaanist `.ics` faili (üks päring) vahemikus eelmis
 ## Failistruktuur
 
 - `index.html` – lehe semantiline struktuur ning tunnikaardi ja päeva tulba mallid (`<template>`)
-- `src/main.js` – loeb andmed, arvutab oleku kella järgi, päeva- ja nädala vaade, navigeerimine
+- `src/main.js` – loeb andmed, arvutab oleku kella järgi, päeva-, nädala- ja kuu vaade, navigeerimine
 - `src/styles/main.css` – stiilid, kasutab ainult tokeneid
 - `src/styles/tokens.css` – disainitokenid (CSS-muutujad)
 - `src/data/timetable.json` – RIF 2 tunnid, loob `npm run fetch-data`
@@ -44,7 +44,7 @@ Skript laeb kolledži tunniplaanist `.ics` faili (üks päring) vahemikus eelmis
 
 ### Testimine
 
-Leht näitab olekut kella järgi. Teise aja proovimiseks lisa aadressile `?aeg=`. Päeva valimiseks kasuta `#paev=`, nädala valimiseks `#nadal=`:
+Leht näitab olekut kella järgi. Teise aja proovimiseks lisa aadressile `?aeg=`. Päeva valimiseks kasuta `#paev=`, nädala valimiseks `#nadal=`, kuu valimiseks `#kuu=`:
 
 ```text
 http://localhost:5173/?aeg=2026-11-12T12:00                   # tund käib
@@ -54,8 +54,10 @@ http://localhost:5173/?aeg=2026-11-11T12:00                   # tunde pole
 http://localhost:5173/?aeg=2026-11-12T12:00#paev=2026-11-13   # muu päev
 http://localhost:5173/?aeg=2026-11-12T12:00#nadal=2026-11-09  # nädal, tund käib
 http://localhost:5173/?aeg=2026-11-12T12:00#nadal=2026-11-23  # nädal, laupäeval tund
+http://localhost:5173/?aeg=2026-11-12T12:00#kuu=2026-11       # kuu, täna 12.11
+http://localhost:5173/?aeg=2026-11-12T12:00#kuu=2026-10       # kuu väljaspool laaditud andmeid
 ```
 
-Nädala vaate 7 veergu on näha alates 1200 px laiusest, kitsamal ekraanil on päevad üksteise all.
+Nädala vaate 7 veergu ja kuu vaate ruudustik on näha alates 1200 px laiusest. Kitsamal ekraanil on nädalas päevad üksteise all ja kuus kalender, mille all on valitud päeva tunnid.
 
 Leht vajab serverit (`npm run dev` või GitHub Pages). Otse failina avades andmeid ei laadita.

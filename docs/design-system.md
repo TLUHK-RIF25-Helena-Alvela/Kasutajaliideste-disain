@@ -118,10 +118,13 @@ Nende jaoks tokenit pole, väärtused on otse failis `main.css`.
 | 2 px             | Järgmise tunni raam, tänase päeva ääris, fookusääris ja nihe |
 | 4 px             | Päise ülaserv                                                |
 | 0.375rem (6)     | Edenemisriba kõrgus                                          |
-| 2.75rem (44)     | Ikoonnupud, rühmanupu miinimumkõrgus                         |
+| 2.75rem (44)     | Ikoonnupud, rühmanupu miinimumkõrgus, kuu vaate mobiili lahter |
 | 3rem (48)        | Vaateriba miinimumkõrgus                                     |
 | 7.5rem (120)     | Nädala vaates tunnita laupäeva ja pühapäeva veerg            |
-| 75em (1200)      | Nädala vaate murdepunkt: alates sellest 7 veergu             |
+| 75em (1200)      | Nädala ja kuu vaate murdepunkt (7 veergu / desktopi ruudustik) |
+| 6.75rem (108)    | Kuu vaate päeva lahtri (`calendar-day`) miinimumkõrgus       |
+| 1.75rem (28)     | Kuu vaate päeva numbri ring                                  |
+| 0.375rem (6)     | Kuu vaate mobiili punkt (`calendar-cell__dot`)               |
 | 23.75rem (380)   | Vaateriba laius desktopis                                    |
 | 25rem (400)      | Päeva tulba algne laius desktopis                            |
 | 27.5rem (440)    | Kuupäevariba ja järgmise tunni kaardi algne laius desktopis  |
@@ -129,7 +132,7 @@ Nende jaoks tokenit pole, väärtused on otse failis `main.css`.
 
 ## Paigutus
 
-Mobiil on esimene. Põhimurdepunkt on **40em (640 px)**: komponentides `min-width: 40em`, tokenites `width < 40em`. Nädala vaatel on lisaks **75em (1200 px)**, sest 7 veergu mahub alles sellest laiusest (kitsamas veerus murduvad ainenimed keset sõna).
+Mobiil on esimene. Põhimurdepunkt on **40em (640 px)**: komponentides `min-width: 40em`, tokenites `width < 40em`. Nädala ja kuu vaatel on lisaks **75em (1200 px)**, sest 7 veergu mahub alles sellest laiusest (kitsamas veerus murduvad ainenimed keset sõna ja kuu kiibid jääksid loetamatuks).
 
 **Päeva vaade**
 
@@ -143,6 +146,12 @@ Mobiil on esimene. Põhimurdepunkt on **40em (640 px)**: komponentides `min-widt
 - **Alates 1200 px:** 7 veergu (E–P), tühi päev on tavaline veerg tekstiga „Tunde pole". Esmaspäevast reedeni on veerud võrdse laiusega, tunnita laupäev ja pühapäev 120 px. Tunniga nädalavahetuse päev on sama lai kui teised.
 - Päeva tundide arv pole piiratud: veerg kasvab sisu järgi.
 
+**Kuu vaade**
+
+- **Alla 1200 px:** valges kaardis kalender (`calendar-cell`, 44 px), nädalapäevad lühendina (E, T, K …). Tunniga päeval punkt. Päevale klõpsates valitakse see ja kalendri all näidatakse selle päeva tunnid (`day-column`). Teise vaatesse ei liiguta.
+- **Alates 1200 px:** ruudustik (`calendar-day`), nädalapäevad täisnimega. Lahtris kuni 3 tunnikiipi, rohkemate korral „+N veel". Lahter kasvab sisu järgi, vähemalt 108 px. Päevale klõpsates avaneb selle päeva päevavaade, brauseri tagasi-nupp toob kuu tagasi.
+- Eelmise ja järgmise kuu päevad on näha hallina, aga need pole klõpsatavad.
+
 ## Komponendid
 
 ### Päis (`header`)
@@ -152,7 +161,7 @@ Osad: `header__brand`, `header__school` (ainult desktop), `header__title` (`h1`)
 ### Vaated (`view-tabs`, `view-tab`)
 
 `<nav aria-label="Vaade">` nelja võrdse laiusega nupuga: Täna, Homme, Nädal, Kuu. `view-tab--active` on punane ja saab `aria-current="page"`. Hover: aktiivsel `--color-action-primary-hover`, teistel `--color-surface-card`. Nupu külgpadding --space-2 kõikjal, Figma ja kood on sünkroonis.
-Täna ja Homme avavad päevavaate (aktiivne on see, mis vastab valitud päevale; muul päeval pole ükski aktiivne). Nädal avab parajasti vaadatava päeva nädala ja on nädala vaates aktiivne. Kuu on praegu passiivne: `aria-disabled="true"`, ilma hover'ita.
+Täna ja Homme avavad päevavaate (aktiivne on see, mis vastab valitud päevale; muul päeval pole ükski aktiivne). Nädal ja Kuu avavad parajasti vaadatava päeva nädala või kuu ja on oma vaates aktiivsed.
 
 ### Rühma valik (`group-select`)
 
@@ -164,8 +173,9 @@ Osad: `date-nav__prev`, `date-nav__date`, `date-nav__day`, `date-nav__week`, `da
 
 - **Päevavaade:** „Neljapäev, 12. november" ja „46. nädal". Nooled liiguvad päeva kaupa, URL `#paev=2026-11-12`.
 - **Nädala vaade:** desktopis „9.–15. november 2026", mobiilis „9.–15. november" (nagu Figmas), all „46. nädal". Üle kuu piiri „30. november – 6. detsember". Nooled liiguvad nädala kaupa, URL `#nadal=2026-11-09` (esmaspäev). Noolte `aria-label` on „Eelmine nädal" ja „Järgmine nädal".
+- **Kuu vaade:** „November 2026", nädalarida (`date-nav__week`) on peidus. Nooled liiguvad kuu kaupa, URL `#kuu=2026-11`. Noolte `aria-label` on „Eelmine kuu" ja „Järgmine kuu".
 
-Link ja brauseri tagasi-nupp töötavad mõlemas vaates.
+Link ja brauseri tagasi-nupp töötavad kõigis vaadetes.
 
 ### Ikoonnupp (`icon-button`)
 
@@ -219,15 +229,51 @@ Seitse `day-column` tulpa (E–P), mis tulevad mallist `#day-column-template`. I
 
 Kui osa nädalast on väljaspool laaditud andmeid, näitab lehe ülaosas teade (`main__status`) „Osa selle nädala päevi on väljaspool laaditud andmeid." ja päeva tulbas on „Andmeid pole laaditud". Kogu nädal väljaspool: „Selle nädala andmeid pole laaditud."
 
+### Kuu (`month`)
+
+Konteiner `main__month`: kalender `month` (nädalapäevade rida `month__weekdays`, read `month__week`, päevad `month__day`) ja mobiilis valitud päeva ala `main__selected-day`.
+
+- Nädalapäevade rida on ekraanilugeja eest peidetud. Iga päev on `<button>`, mille `aria-label` nimetab nädalapäeva, kuupäeva ja tundide arvu: „Neljapäev, 26. november, 2 tundi" (või „tunde pole", „andmeid pole laaditud").
+- Tänasel päeval on `aria-current="date"`, mobiilis valitud päeval `aria-pressed="true"`.
+- Teise kuu päevad on `<div aria-hidden="true">`, mitte nupud.
+- Kuu andmete vahemiku teated on samad mis nädalal: „Osa selle kuu päevi on väljaspool laaditud andmeid." / „Selle kuu andmeid pole laaditud."
+
+### Kuu päev mobiilis (`calendar-cell`)
+
+44 px kõrgune lahter: number (`__number`, Body/md) ja punkt (`__dot`, 6 px, `--color-action-primary`), kui päeval on tunde.
+
+- `calendar-cell--today`: roheline taust (`--color-status-today`), number paksem, punkt tume (`--color-text-primary`). Jääb roheliseks ka siis, kui päev on valitud.
+- `calendar-cell--selected`: helehall taust (`--color-action-secondary`), number paksem. Vaikimisi on valitud täna (teises kuus kuu 1. päev).
+- `calendar-cell--outside`: teise kuu päev, number `--color-text-secondary`.
+- Hover: `--color-surface-card-muted`.
+
+Valitud päeva tunnid on all `day-column` komponendina (`selected-day`): hallid tunnikaardid ilma punase esiletõstuta. Tänasel päeval on roheline ääris ja silt „Täna".
+
+### Kuu päev desktopis (`calendar-day`)
+
+Valge lahter (`--radius-sm`, polster `--space-2`, vahe `--space-1`): number 28 px ringis (`__number`, Label/md), tunnikiibid (`__lesson`) ja vajadusel „+N veel" (`__more`).
+
+- `calendar-day--today`: 2 px roheline ääris, numbriring roheline.
+- `calendar-day--outside`: hall taust (`--color-surface-card-muted`), number `--color-text-secondary`.
+- Hover: `--color-surface-card-muted`. Valitud olekut desktopis pole, sest klõps avab päevavaate.
+
+### Tunnikiip (`lesson-chip`)
+
+Üherealine silt „10:00 Veebiraamistike rakendamine" (Body/sm, polster `--space-1` / `--space-2`, `--radius-sm`). Liiga pikk tekst lõigatakse „…"-ga.
+
+- Vaikimisi `--color-action-secondary`.
+- `lesson-chip--next`: tänase päeva käimasolev või järgmine tund, `--color-action-primary` + `--color-text-on-action`.
+
 ### Ikoonid
 
 Joonikoonid Figmast, inline SVG, `stroke="currentColor"`, `aria-hidden="true"`. Kasutusel: nool vasakule, paremale ja alla, asukoht, inimene.
 
 ## Värvide tähendus
 
-- **Roheline** (`--color-status-today`) = täna: silt „Täna", tänase päeva ääris, edenemisriba ülejäänud osa.
-- **Punane** (`--color-border-accent`, `--color-text-accent`) = käimasolev või järgmine tund: kaardi kellaaeg, tunnikaardi raam ja aeg, edenemisriba täidis.
-- Punast ei kasutata muul otstarbel (v.a päise ülaserv, aktiivne vaatenupp ja fookus).
+- **Roheline** (`--color-status-today`) = täna: silt „Täna", tänase päeva ääris, edenemisriba ülejäänud osa, kuu vaates tänase päeva lahter / numbriring.
+- **Punane** (`--color-border-accent`, `--color-text-accent`, `--color-action-primary`) = käimasolev või järgmine tund: kaardi kellaaeg, tunnikaardi raam ja aeg, edenemisriba täidis, kuu vaate punane kiip.
+- Punast kasutatakse lisaks päise ülaservas, aktiivsel vaatenupul, fookusäärisel ja kuu vaate mobiili punktis (päeval on tunde).
+- **Helehall** (`--color-action-secondary`) = kuu vaates kasutaja valitud päev (mobiil).
 
 ## Üldised reeglid
 

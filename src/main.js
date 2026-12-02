@@ -82,8 +82,12 @@
 
   // --- URL state --------------------------------------------------------------
 
-  // { view: 'day' | 'week', date } – for the week view, date is the Monday.
+  // { view: 'day' | 'week' | 'month', date } – week: the Monday, month: the 1st.
   function currentRoute() {
+    const month = /^#kuu=(\d{4})-(\d{2})$/.exec(location.hash);
+    if (month && Number(month[2]) >= 1 && Number(month[2]) <= 12) {
+      return { view: 'month', date: `${month[1]}-${month[2]}-01` };
+    }
     const match = /^#(paev|nadal)=(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
     if (match && !Number.isNaN(dateFromIso(match[2]).getTime())) {
       return match[1] === 'nadal' ? { view: 'week', date: mondayOf(match[2]) } : { view: 'day', date: match[2] };
@@ -92,7 +96,16 @@
   }
 
   function goTo(view, isoDate) {
-    location.hash = view === 'week' ? `nadal=${mondayOf(isoDate)}` : `paev=${isoDate}`;
+    if (view === 'month') location.hash = `kuu=${isoDate.slice(0, 7)}`;
+    else if (view === 'week') location.hash = `nadal=${mondayOf(isoDate)}`;
+    else location.hash = `paev=${isoDate}`;
+  }
+
+  // First day of the month `months` away from the month of isoDate.
+  function addMonths(isoDate, months) {
+    const [y, m] = isoDate.split('-').map(Number);
+    const d = new Date(Date.UTC(y, m - 1 + months, 1));
+    return d.toISOString().slice(0, 10);
   }
 
   // --- DOM helpers ----------------------------------------------------------
@@ -133,33 +146,53 @@
 
   // --- Rendering: shared ------------------------------------------------------
 
+  const formatMonth = (isoDate) => capitalize(fmt({ month: 'long', year: 'numeric' }).format(dateFromIso(isoDate)));
+  const STEP_LABELS = {
+    day: ['Eelmine päev', 'Järgmine päev'],
+    week: ['Eelmine nädal', 'Järgmine nädal'],
+    month: ['Eelmine kuu', 'Järgmine kuu'],
+  };
+
   function renderNav(route, today) {
-    const isWeek = route.view === 'week';
+    const { view } = route;
     document.querySelectorAll('.date-nav').forEach((nav) => {
       const day = nav.querySelector('.date-nav__day');
+      const week = nav.querySelector('.date-nav__week');
       const withYear = nav.classList.contains('main__date-nav'); // desktop instance
-      day.textContent = isWeek ? formatWeekRange(route.date, withYear) : formatLong(dateFromIso(route.date));
-      day.dateTime = isWeek ? `${route.date.slice(0, 4)}-W${pad(weekNumber(route.date))}` : route.date;
-      nav.querySelector('.date-nav__week').textContent = `${weekNumber(route.date)}. nädal`;
-      nav.querySelector('.date-nav__prev').setAttribute('aria-label', isWeek ? 'Eelmine nädal' : 'Eelmine päev');
-      nav.querySelector('.date-nav__next').setAttribute('aria-label', isWeek ? 'Järgmine nädal' : 'Järgmine päev');
+      if (view === 'month') {
+        day.textContent = formatMonth(route.date); // "November 2026"
+        day.dateTime = route.date.slice(0, 7);
+      } else if (view === 'week') {
+        day.textContent = formatWeekRange(route.date, withYear);
+        day.dateTime = `${route.date.slice(0, 4)}-W${pad(weekNumber(route.date))}`;
+      } else {
+        day.textContent = formatLong(dateFromIso(route.date));
+        day.dateTime = route.date;
+      }
+      week.hidden = view === 'month';
+      week.textContent = `${weekNumber(route.date)}. nädal`;
+      nav.querySelector('.date-nav__prev').setAttribute('aria-label', STEP_LABELS[view][0]);
+      nav.querySelector('.date-nav__next').setAttribute('aria-label', STEP_LABELS[view][1]);
     });
 
     const tomorrow = addDays(today, 1);
     document.querySelectorAll('.view-tab[data-view]').forEach((tab) => {
-      const view = tab.dataset.view;
-      const isActive = isWeek
-        ? view === 'week'
-        : (view === 'today' && route.date === today) || (view === 'tomorrow' && route.date === tomorrow);
+      const tabView = tab.dataset.view;
+      const isActive =
+        view === 'day'
+          ? (tabView === 'today' && route.date === today) || (tabView === 'tomorrow' && route.date === tomorrow)
+          : tabView === view;
       tab.classList.toggle('view-tab--active', isActive);
       if (isActive) tab.setAttribute('aria-current', 'page');
       else tab.removeAttribute('aria-current');
     });
 
-    const label = isWeek
-      ? `${weekNumber(route.date)}. nädal (${formatWeekRange(route.date, true)})`
-      : formatLong(dateFromIso(route.date));
-    document.title = `${label} – Minu tunniplaan – TLÜ Haapsalu kolledž`;
+    const labels = {
+      day: () => formatLong(dateFromIso(route.date)),
+      week: () => `${weekNumber(route.date)}. nädal (${formatWeekRange(route.date, true)})`,
+      month: () => formatMonth(route.date),
+    };
+    document.title = `${labels[view]()} – Minu tunniplaan – TLÜ Haapsalu kolledž`;
   }
 
   // Fills a day-column element (day view or a week__day).
@@ -281,11 +314,163 @@
     );
 
     // Missing data must not look like "no lessons", also in collapsed mobile rows.
+    setRangeStatus(days, 'Selle nädala andmeid pole laaditud.', 'Osa selle nädala päevi on väljaspool laaditud andmeid.');
+  }
+
+  // --- Rendering: month view --------------------------------------------------
+
+  const desktopQuery = window.matchMedia('(min-width: 75em)');
+  let selectedDay = null; // mobile: the day whose lessons are shown below the calendar
+
+  const lessonCountText = (count) => (count === 0 ? 'tunde pole' : count === 1 ? '1 tund' : `${count} tundi`);
+  const formatDayMonth = (d) => fmt({ day: 'numeric', month: 'long' }).format(d); // "26. november"
+
+  function setRangeStatus(days, allText, someText) {
     const outside = days.filter((date) => !inRange(date)).length;
     const status = $('status');
     status.hidden = outside === 0;
-    status.textContent =
-      outside === 7 ? 'Selle nädala andmeid pole laaditud.' : 'Osa selle nädala päevi on väljaspool laaditud andmeid.';
+    status.textContent = outside === days.length ? allText : someText;
+  }
+
+  // Desktop: calendar-day with up to 3 lesson-chips and "+N veel".
+  function buildCalendarDay(date, lessons, featured) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'month__day calendar-day';
+
+    const number = document.createElement('span');
+    number.className = 'calendar-day__number';
+    number.textContent = String(dateFromIso(date).getDate());
+    button.append(number);
+
+    const shown = lessons.slice(0, 3);
+    shown.forEach((lesson) => {
+      const chip = document.createElement('span');
+      chip.className = 'calendar-day__lesson lesson-chip';
+      chip.classList.toggle('lesson-chip--next', lesson === featured);
+      chip.textContent = `${lesson.start} ${lesson.subject}`;
+      button.append(chip);
+    });
+    if (lessons.length > shown.length) {
+      const more = document.createElement('span');
+      more.className = 'calendar-day__more';
+      more.textContent = `+${lessons.length - shown.length} veel`;
+      button.append(more);
+    }
+    button.addEventListener('click', () => goTo('day', date));
+    return button;
+  }
+
+  // Mobile: calendar-cell with a dot when the day has lessons.
+  function buildCalendarCell(date, lessons) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'month__day calendar-cell';
+    const isSelected = date === selectedDay;
+    button.classList.toggle('calendar-cell--selected', isSelected);
+    button.setAttribute('aria-pressed', String(isSelected));
+
+    const number = document.createElement('span');
+    number.className = 'calendar-cell__number';
+    number.textContent = String(dateFromIso(date).getDate());
+    button.append(number);
+
+    if (lessons.length > 0) {
+      const dot = document.createElement('span');
+      dot.className = 'calendar-cell__dot';
+      button.append(dot);
+    }
+    button.addEventListener('click', () => {
+      selectedDay = date;
+      render();
+      // Keep keyboard focus on the same day after re-rendering.
+      $('month').querySelector(`[data-date="${date}"]`)?.focus();
+    });
+    return button;
+  }
+
+  function renderSelectedDay(today) {
+    const panel = $('selected-day');
+    const template = document.getElementById('day-column-template');
+    const column = template.content.firstElementChild.cloneNode(true);
+    column.classList.remove('week__day');
+    column.classList.add('selected-day');
+    $('day-name', column).id = 'selected-day-title';
+    column.setAttribute('aria-labelledby', 'selected-day-title');
+    // Mobile month view: all lessons are grey cards (no highlight).
+    fillColumn(column, selectedDay, {
+      isToday: selectedDay === today,
+      lessons: lessonsOn(selectedDay),
+      highlight: null,
+      showProgress: false,
+      minutesNow: 0,
+      emptyText: inRange(selectedDay) ? TEXT_NO_LESSONS : TEXT_NO_DATA_DAY,
+    });
+    panel.replaceChildren(column);
+  }
+
+  function renderMonth(firstOfMonth, today, minutesNow) {
+    const isDesktop = desktopQuery.matches;
+    const monthKey = firstOfMonth.slice(0, 7);
+    if (!selectedDay || selectedDay.slice(0, 7) !== monthKey) {
+      selectedDay = today.slice(0, 7) === monthKey ? today : firstOfMonth;
+    }
+
+    const start = mondayOf(firstOfMonth);
+    const lastOfMonth = addDays(addMonths(firstOfMonth, 1), -1);
+    const end = addDays(mondayOf(lastOfMonth), 6);
+
+    const month = $('month');
+    const weekdays = document.createElement('div');
+    weekdays.className = 'month__weekdays';
+    weekdays.setAttribute('aria-hidden', 'true'); // each day's aria-label names the weekday
+    for (let i = 0; i < 7; i += 1) {
+      const day = dateFromIso(addDays(start, i));
+      const cell = document.createElement('span');
+      cell.className = 'month__weekday';
+      cell.innerHTML = '<span class="month__weekday-long"></span><span class="month__weekday-short"></span>';
+      cell.firstChild.textContent = formatWeekday(day);
+      cell.lastChild.textContent = formatWeekday(day).charAt(0);
+      weekdays.append(cell);
+    }
+
+    const rows = [];
+    const monthDays = [];
+    for (let weekStart = start; weekStart <= end; weekStart = addDays(weekStart, 7)) {
+      const row = document.createElement('div');
+      row.className = 'month__week';
+      for (let i = 0; i < 7; i += 1) {
+        const date = addDays(weekStart, i);
+        const isOutside = date.slice(0, 7) !== monthKey;
+        if (isOutside) {
+          // Days of the previous / next month: shown for orientation, not interactive.
+          const cell = document.createElement('div');
+          cell.className = `month__day ${isDesktop ? 'calendar-day calendar-day--outside' : 'calendar-cell calendar-cell--outside'}`;
+          cell.setAttribute('aria-hidden', 'true');
+          cell.innerHTML = `<span class="${isDesktop ? 'calendar-day__number' : 'calendar-cell__number'}"></span>`;
+          cell.firstChild.textContent = String(dateFromIso(date).getDate());
+          row.append(cell);
+          continue;
+        }
+        monthDays.push(date);
+        const lessons = lessonsOn(date);
+        const isToday = date === today;
+        const featured = isToday ? featuredLesson(lessons, minutesNow).lesson : null;
+        const button = isDesktop ? buildCalendarDay(date, lessons, featured) : buildCalendarCell(date, lessons);
+        button.dataset.date = date;
+        button.classList.toggle(isDesktop ? 'calendar-day--today' : 'calendar-cell--today', isToday);
+        if (isToday) button.setAttribute('aria-current', 'date');
+        const day = dateFromIso(date);
+        const count = inRange(date) ? lessonCountText(lessons.length) : 'andmeid pole laaditud';
+        button.setAttribute('aria-label', `${formatWeekday(day)}, ${formatDayMonth(day)}, ${count}`);
+        row.append(button);
+      }
+      rows.push(row);
+    }
+
+    month.replaceChildren(weekdays, ...rows);
+    if (!isDesktop) renderSelectedDay(today);
+    setRangeStatus(monthDays, 'Selle kuu andmeid pole laaditud.', 'Osa selle kuu päevi on väljaspool laaditud andmeid.');
   }
 
   // --- Rendering: entry ---------------------------------------------------------
@@ -296,14 +481,16 @@
     const today = toIsoDate(current);
     const minutesNow = current.getHours() * 60 + current.getMinutes();
     const route = currentRoute();
-    const isWeek = route.view === 'week';
 
-    document.querySelector('.main__content').hidden = isWeek;
-    $('week').hidden = !isWeek;
+    document.querySelector('.main__content').hidden = route.view !== 'day';
+    $('week').hidden = route.view !== 'week';
+    $('month-view').hidden = route.view !== 'month';
     renderNav(route, today);
 
-    if (isWeek) {
+    if (route.view === 'week') {
       renderWeek(route.date, today, minutesNow);
+    } else if (route.view === 'month') {
+      renderMonth(route.date, today, minutesNow);
     } else {
       $('status').hidden = true;
       renderDay(route.date, today, minutesNow);
@@ -314,7 +501,8 @@
 
   function step(direction) {
     const route = currentRoute();
-    goTo(route.view, addDays(route.date, route.view === 'week' ? 7 * direction : direction));
+    if (route.view === 'month') goTo('month', addMonths(route.date, direction));
+    else goTo(route.view, addDays(route.date, route.view === 'week' ? 7 * direction : direction));
   }
 
   function bindEvents() {
@@ -324,15 +512,18 @@
       tab.addEventListener('click', () => {
         const today = toIsoDate(now());
         const view = tab.dataset.view;
-        if (view === 'week') {
-          // The week of the day being viewed (today when nothing is selected).
-          goTo('week', currentRoute().date);
+        if (view === 'week' || view === 'month') {
+          // The week / month of the day being viewed (today when nothing is selected).
+          const route = currentRoute();
+          const date = route.view === 'month' && view === 'week' ? selectedDay || route.date : route.date;
+          goTo(view, date);
         } else {
           goTo('day', view === 'tomorrow' ? addDays(today, 1) : today);
         }
       })
     );
     window.addEventListener('hashchange', render);
+    desktopQuery.addEventListener('change', render); // month view switches between grid and calendar
     setInterval(render, REFRESH_MS);
   }
 

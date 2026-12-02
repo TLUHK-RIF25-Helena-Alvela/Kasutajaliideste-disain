@@ -128,6 +128,7 @@ Suunas A oli tundinde vahel märgitud ka vahetunni aeg. Suunda B ma seda hetkel 
 **Põhjus:** päris andmetega on päevade vahel liikumine vajalik. Nädala ja kuu vaated on Figmas olemas, kuid koodis veel tegemata. Nupud jäävad nähtavaks, et paigutus vastaks Figmale.
 **Alternatiivid:** Nädal ja Kuu peita; kõik vaated korraga teha.
 **Allikas või eeldus:** 10.11 otsus (nooled ära) on sellega asendatud, sest nüüd on andmed ka teiste päevade kohta.
+Muudetud 2026-12-02: Nädal töötab (URL `#nadal=`). Muudetud 2026-12-03: Kuu töötab (URL `#kuu=`).
 
 ## 2026-12-02 – Nädala vaade 7 veeruna alates 1200 px
 
@@ -156,6 +157,34 @@ Suunas A oli tundinde vahel märgitud ka vahetunni aeg. Suunda B ma seda hetkel 
 **Põhjus:** nädala vaates pole suurt kaarti, seega on riba ainus koht, kus edenemine näha on.
 **Alternatiivid:** nagu päevavaates, ilma ribata.
 **Allikas või eeldus:** Figma `main-view--week-desktop`; täiendab 02.12 otsust „Käimasolev tund nimekirjas ilma edenemisribata", mis kehtib ainult päevavaates.
+
+## 2026-12-03 – Kuu vaate desktopi ruudustik alates 1200 px
+
+**Otsus:** kuu vaade on desktopi ruudustikuna (päeva lahtrid tunnikiipidega) alates 75em (1200 px), sama murdepunkt mis nädala vaatel. Kitsamal ekraanil on mobiili kalender (punktid + valitud päeva tunnid all).
+**Põhjus:** 640 px juures oleks lahter ~75 px ja kiibis mahuks vaid „10:00 V…". Üks murdepunkt nädala ja kuu jaoks on lihtsam.
+**Alternatiivid:** 64em (1024 px), lahter ~130 px; 40em (640 px), sama mis mujal.
+**Allikas või eeldus:** Figma `main-view--month-desktop` (1280 px) ja `main-view--month-mobile` (320 px); kontroll brauseris 1199, 1200 ja 1280 px laiusel.
+
+## 2026-12-03 – Desktopis viib päevale klõps päevavaatesse
+
+**Otsus:** desktopis avab kuu vaate päevale klõpsamine selle päeva päevavaate (`#paev=`), brauseri tagasi-nupp toob kuu tagasi. Desktopis pole valitud (helehalli) olekut, aga päeval on hover. Mobiilis jääb nagu Figmas: päev valitakse ja tunnid tulevad kalendri alla.
+**Põhjus:** desktopis on kiibid lõigatud ja täielikke tunde kuskil ei näidata. Kasutaja tahab päeva sisu näha ja liigub kohe edasi, seega pole valitud olekut vaja. Hover näitab, et päev on klõpsatav.
+**Alternatiivid:** ainult esiletõst (helehall), nagu Figmas; valitud päeva tunnid ka desktopis ruudustiku all.
+**Allikas või eeldus:** autori otsus; kõrvalekalle Figmast (`calendar-day` `state=selected` jääb desktopis kasutamata).
+
+## 2026-12-03 – Teise kuu päevad ilma läbipaistvuseta
+
+**Otsus:** kuu vaates on eelmise ja järgmise kuu päevade numbrid `--color-text-secondary` värviga ilma 60% läbipaistvuseta. Need päevad pole klõpsatavad ja on ekraanilugeja eest peidetud.
+**Põhjus:** Figma 60% läbipaistvusega hall tekst annaks kontrastiks umbes 2,6:1 (WCAG 2.2 AA nõuab 4,5:1). Ilma läbipaistvuseta on kontrast 5,5:1. Teise kuu päeva eristab ka hall lahtri taust.
+**Alternatiivid:** täpselt Figma järgi 60% läbipaistvusega; teise kuu päevad üldse ära jätta.
+**Allikas või eeldus:** WCAG 2.2 1.4.3; Figma `calendar-day` / `calendar-cell` `state=outside`.
+
+## 2026-12-03 – Tänane päev on kuu vaates alati roheline
+
+**Otsus:** kui tänane päev on mobiilis ka valitud päev, jääb see roheliseks (mitte helehalliks).
+**Põhjus:** roheline tähendab alati „täna" (vt 02.12 „Tänane päev alati rohelise äärisega"). Valitud olekut annab ekraanilugejale edasi `aria-pressed` ja valitud päeva tunnid on kalendri all.
+**Alternatiivid:** valitud olek kirjutab tänase üle (helehall).
+**Allikas või eeldus:** Figmas pole tänase ja valitud päeva koosolekut.
 
 ## Lõplikud otsused:
 
