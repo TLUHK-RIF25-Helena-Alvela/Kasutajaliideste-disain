@@ -74,6 +74,19 @@ Suunas A oli tundinde vahel märgitud ka vahetunni aeg. Suunda B ma seda hetkel 
 **Alternatiivid:** Suunas A oli puuduv ruum lihtsalt tekts.
 **Allikas või eeldus:** Info selgus ja eristatavus.
 
+2026-12-02 - vaatenupu külgpadding
+**Otsus:** Vaatenupu külgpadding space-2 kõikjal
+**Põhjus:** üks väärtus Figmas ja koodis.
+**Alternatiiv:** eraldi mobiili- ja desktopiväärtus.
+**Allikas:** kontroll 320 px laiusel.
+
+2026-12-02 – Tunniplaani andmed .ics failist Node'i skriptiga
+
+**Otsus:** tunniplaani andmed laeb skript `scripts/fetch-timetable.js` (käsk `npm run fetch-data`) kolledži tunniplaani `.ics` failist (`iCal.php`) ja salvestab need faili `src/data/timetable.json`. Leht loeb ainult seda JSON-faili. Vahemik on eelmise kuu 1. kuupäevast kuni 3 kuud ette, ühe päringuga.
+**Põhjus:** tunniplaani server ei luba päringuid teiselt domeenilt (CORS-päised puuduvad), seega brauser ei saa andmeid otse lugeda. Node'is CORS ei kehti. `.ics` on standardne vorming kindlate väljadega (algus, lõpp, aine, ruum), HTML-tabeli parsimine läheks katki iga kujundusmuudatusega. JSON repos töötab ka GitHub Pagesis ilma serverita ja andmed on kontrollitavad.
+**Alternatiivid:** HTML-tabeli (`tunniplaan.php`) parsimine; Vite proxy (töötab ainult `npm run dev` ajal, Pagesis mitte); avalik CORS-proksi (ebausaldusväärne, päringud käivad kolmanda osapoole kaudu); andmed käsitsi koodi (nagu varem `timetable.js`).
+**Allikas või eeldus:** tunniplaani lehe `js/ext.js` uurimine ja päringute proovimine (2.12.2026). Eeldus: `.ics` ajad on Eesti aeg (`X-WR-TIMEZONE:Europe/Tallinn`). Puudus: andmed ei uuene ise, skript tuleb käsitsi uuesti käivitada (hiljem nt GitHub Actions).
+
 ## Lõplikud otsused:
 
 - Värvid:
@@ -96,6 +109,7 @@ Suunas A oli tundinde vahel märgitud ka vahetunni aeg. Suunda B ma seda hetkel 
 
 -Ruum tunniplaanis:
 12.11 tunniplaanis oli ruumi veerg tühi, seega näitab põhivaade „Ruum märkimata“ ja room-tag varianti room=missing. Komponendi näidistekstiks jätsin „Ruum 205“, sest enamasti on ruumid tunniplaanis märgitud. Märkimata ruumi kuvab katkendliku joonega.
+Uuendus 2.12: tunniplaani andmetes on 12.11 mõlema tunni ruum nüüd Arvutilabor 203, ruum lisati hiljem. Andmetes on endiselt 14 tunnil 24-st ruum märkimata, seega olek room=missing jääb oluliseks
 
 - Pika teksti test:
   Testis tuli välja, et pika teksti puhul murdub nimetus poole sõna pealt. Muutsin tokeni fonti 24 pealt 20 px peale.

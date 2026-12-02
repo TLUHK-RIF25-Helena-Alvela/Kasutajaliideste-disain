@@ -1,0 +1,225 @@
+{
+  "updated": "2026-12-02T13:47:03.935Z",
+  "group": "RIF 2",
+  "from": "2026-11-01",
+  "to": "2027-03-02",
+  "source": "https://start.hk.tlu.ee/sahtelbeta/tunniplaan/iCal.php?search=01.11.2026/02.03.2027/1/2///",
+  "lessons": [
+    {
+      "date": "2026-11-12",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Veebiraamistike rakendamine",
+      "code": "HKI5122.HK",
+      "teacher": "Juho Kalberg",
+      "room": "Arvutilabor 203"
+    },
+    {
+      "date": "2026-11-12",
+      "start": "14:15",
+      "end": "17:30",
+      "subject": "Kasutajaliidese disain",
+      "code": "HKI5120.HK",
+      "teacher": "Juho Kalberg",
+      "room": "Arvutilabor 203"
+    },
+    {
+      "date": "2026-11-13",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Tagarakenduste arendamine",
+      "code": "HKI5123.HK",
+      "teacher": "Martti Raavel",
+      "room": "Arvutilabor 203"
+    },
+    {
+      "date": "2026-11-13",
+      "start": "14:15",
+      "end": "17:30",
+      "subject": "Andmebaasid",
+      "code": "HKI5121.HK",
+      "teacher": "Priidu Paomets",
+      "room": "Arvutilabor 203"
+    },
+    {
+      "date": "2026-11-13",
+      "start": "17:30",
+      "end": "20:00",
+      "subject": "Videomängude disain",
+      "code": "HKI5060.HK",
+      "teacher": "Argo Ilves",
+      "room": "Arvutilabor 203"
+    },
+    {
+      "date": "2026-11-26",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Veebiraamistike rakendamine",
+      "code": "HKI5122.HK",
+      "teacher": "Juho Kalberg",
+      "room": "Arvutilabor 205"
+    },
+    {
+      "date": "2026-11-26",
+      "start": "14:15",
+      "end": "17:30",
+      "subject": "Kasutajaliidese disain",
+      "code": "HKI5120.HK",
+      "teacher": "Juho Kalberg",
+      "room": "Arvutilabor 203"
+    },
+    {
+      "date": "2026-11-27",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Tagarakenduste arendamine",
+      "code": "HKI5123.HK",
+      "teacher": "Martti Raavel",
+      "room": "Arvutilabor 203"
+    },
+    {
+      "date": "2026-11-27",
+      "start": "14:15",
+      "end": "17:30",
+      "subject": "Andmebaasid",
+      "code": "HKI5121.HK",
+      "teacher": "Priidu Paomets",
+      "room": "Arvutilabor 203"
+    },
+    {
+      "date": "2026-11-28",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Graafilise disaini alused",
+      "code": "HKM5084.HK",
+      "teacher": "Laura Hein",
+      "room": "Arvutilabor 205"
+    },
+    {
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Veebiraamistike rakendamine",
+      "code": "HKI5122.HK",
+      "teacher": "Juho Kalberg",
+      "room": null
+    },
+    {
+      "date": "2026-12-10",
+      "start": "14:15",
+      "end": "17:30",
+      "subject": "Kasutajaliidese disain",
+      "code": "HKI5120.HK",
+      "teacher": "Juho Kalberg",
+      "room": null
+    },
+    {
+      "date": "2026-12-11",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Tagarakenduste arendamine",
+      "code": "HKI5123.HK",
+      "teacher": "Martti Raavel",
+      "room": null
+    },
+    {
+      "date": "2026-12-11",
+      "start": "14:15",
+      "end": "17:30",
+      "subject": "Andmebaasid",
+      "code": "HKI5121.HK",
+      "teacher": "Priidu Paomets",
+      "room": null
+    },
+    {
+      "date": "2026-12-12",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Andmebaasid",
+      "code": "HKI5121.HK",
+      "teacher": "Priidu Paomets",
+      "room": null
+    },
+    {
+      "date": "2027-01-07",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Veebiraamistike rakendamine",
+      "code": "HKI5122.HK",
+      "teacher": "Juho Kalberg",
+      "room": null
+    },
+    {
+      "date": "2027-01-07",
+      "start": "14:15",
+      "end": "17:30",
+      "subject": "Kasutajaliidese disain",
+      "code": "HKI5120.HK",
+      "teacher": "Juho Kalberg",
+      "room": null
+    },
+    {
+      "date": "2027-01-08",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Tagarakenduste arendamine",
+      "code": "HKI5123.HK",
+      "teacher": "Martti Raavel",
+      "room": null
+    },
+    {
+      "date": "2027-01-08",
+      "start": "14:15",
+      "end": "17:30",
+      "subject": "Andmebaasid",
+      "code": "HKI5121.HK",
+      "teacher": "Priidu Paomets",
+      "room": null
+    },
+    {
+      "date": "2027-01-30",
+      "start": "10:00",
+      "end": "13:15",
+      "subject": "Erialane inglise keel II",
+      "code": "HKI5090.HK",
+      "teacher": "Mari Kuli",
+      "room": null
+    },
+    {
+      "date": "2027-02-11",
+      "start": "14:15",
+      "end": "17:30",
+      "subject": "Erialane inglise keel II",
+      "code": "HKI5090.HK",
+      "teacher": "Mari Kuli",
+      "room": null
+    },
+    {
+      "date": "2027-02-13",
+      "start": "10:00",
+      "end": "17:30",
+      "subject": "IT matemaatika",
+      "code": "HKI5124.HK",
+      "teacher": "Jaagup Kippar",
+      "room": null
+    },
+    {
+      "date": "2027-02-25",
+      "start": "14:15",
+      "end": "17:30",
+      "subject": "Erialane inglise keel II",
+      "code": "HKI5090.HK",
+      "teacher": "Mari Kuli",
+      "room": null
+    },
+    {
+      "date": "2027-02-27",
+      "start": "10:00",
+      "end": "17:30",
+      "subject": "IT matemaatika",
+      "code": "HKI5124.HK",
+      "teacher": "Jaagup Kippar",
+      "room": null
+    }
+  ]
+}

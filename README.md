@@ -24,9 +24,19 @@ npm run build   # loob tootmisversiooni kausta dist/
 npm run preview # näitab tootmisversiooni kohalikult
 ```
 
+### Tunniplaani andmed
+
+```bash
+npm run fetch-data   # laeb RIF 2 tunnid ja salvestab src/data/timetable.json
+```
+
+Skript laeb kolledži tunniplaanist `.ics` faili (üks päring) vahemikus eelmise kuu 1. kuupäevast kuni 3 kuud ette ja teisendab selle JSON-iks. Lisateeke pole vaja (Node 18+). Andmed ei uuene ise: käivita käsk uuesti, kui tahad värskeid andmeid, ja commiti muutunud `timetable.json`.
+
 ## Failistruktuur
 
 - `index.html` – lehe semantiline struktuur ja staatiline sisu
 - `src/styles/tokens.css` – disainitokenid (CSS-muutujad)
 - `src/styles/main.css` – põhivaate stiilid, kasutab ainult tokeneid
+- `src/data/timetable.json` – RIF 2 tunnid, loob `npm run fetch-data`
+- `scripts/fetch-timetable.js` – andmete laadimise skript
 - `docs/` – lähteülesanne, otsused, disainisüsteem ja kujundussuunad
