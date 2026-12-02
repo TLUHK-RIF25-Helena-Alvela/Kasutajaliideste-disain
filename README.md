@@ -34,9 +34,24 @@ Skript laeb kolledži tunniplaanist `.ics` faili (üks päring) vahemikus eelmis
 
 ## Failistruktuur
 
-- `index.html` – lehe semantiline struktuur ja staatiline sisu
+- `index.html` – lehe semantiline struktuur ja tunnikaardi mall (`<template>`)
+- `src/main.js` – loeb andmed, arvutab oleku kella järgi, päevade vahel liikumine
+- `src/styles/main.css` – stiilid, kasutab ainult tokeneid
 - `src/styles/tokens.css` – disainitokenid (CSS-muutujad)
-- `src/styles/main.css` – põhivaate stiilid, kasutab ainult tokeneid
 - `src/data/timetable.json` – RIF 2 tunnid, loob `npm run fetch-data`
 - `scripts/fetch-timetable.js` – andmete laadimise skript
 - `docs/` – lähteülesanne, otsused, disainisüsteem ja kujundussuunad
+
+### Testimine
+
+Leht näitab olekut kella järgi. Teise aja proovimiseks lisa aadressile `?aeg=`, päeva valimiseks `#paev=`:
+
+```text
+http://localhost:5173/?aeg=2026-11-12T12:00                  # tund käib
+http://localhost:5173/?aeg=2026-11-12T09:00                  # järgmine tund
+http://localhost:5173/?aeg=2026-11-12T18:00                  # tunnid läbi
+http://localhost:5173/?aeg=2026-11-11T12:00                  # tunde pole
+http://localhost:5173/?aeg=2026-11-12T12:00#paev=2026-11-13  # muu päev
+```
+
+Leht vajab serverit (`npm run dev` või GitHub Pages). Otse failina avades andmeid ei laadita.

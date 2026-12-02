@@ -87,6 +87,48 @@ Suunas A oli tundinde vahel märgitud ka vahetunni aeg. Suunda B ma seda hetkel 
 **Alternatiivid:** HTML-tabeli (`tunniplaan.php`) parsimine; Vite proxy (töötab ainult `npm run dev` ajal, Pagesis mitte); avalik CORS-proksi (ebausaldusväärne, päringud käivad kolmanda osapoole kaudu); andmed käsitsi koodi (nagu varem `timetable.js`).
 **Allikas või eeldus:** tunniplaani lehe `js/ext.js` uurimine ja päringute proovimine (2.12.2026). Eeldus: `.ics` ajad on Eesti aeg (`X-WR-TIMEZONE:Europe/Tallinn`). Puudus: andmed ei uuene ise, skript tuleb käsitsi uuesti käivitada (hiljem nt GitHub Actions).
 
+## 2026-12-02 – Päeva vaade päris andmetega, olek kella järgi
+
+**Otsus:** leht loeb tunnid failist `src/data/timetable.json` ja näitab olekut kella järgi (uueneb kord minutis): tund käib → suur kaart „Käimasolev tund" + edenemisriba; järgmine tund pole alanud → „Järgmine tund"; tunnid läbi, muu päev või tunde pole → suurt kaarti ei näidata.
+**Põhjus:** brief'i järgi puudub praegu „täna ja praegu" fookus. Staatiline kavand näitaks pärast esimest tundi vale infot.
+**Alternatiivid:** staatiline 12.11 vaade (eelmine kodutöö); alati esimene tund esile tõstetud.
+**Allikas või eeldus:** brief „Mis puudub"; Figma vaated `main-view--*` (05 Main view). Eeldus: kasutaja seadme kell on Eesti ajas.
+
+## 2026-12-02 – Andmed fetch()-iga, failina avamine ei tööta
+
+**Otsus:** leht loeb JSON-i `fetch()`-iga. Kui `index.html` avatakse otse failina, näitab leht teadet „Ava leht serveri kaudu".
+**Põhjus:** üks andmefail, lihtsam kood. GitHub Pagesis ja `npm run dev` ajal töötab.
+**Alternatiivid:** skript kirjutab lisaks `timetable.js` faili, mida leht loeb tavalise `<script>` sildiga (töötaks ka failina, aga kaks andmefaili).
+**Allikas või eeldus:** brauserid keelavad `file://` aadressilt `fetch()` päringu.
+
+## 2026-12-02 – Tänane päev alati rohelise äärisega
+
+**Otsus:** tänase päeva tulbal on alati silt „Täna" ja roheline ääris, ka siis, kui tunde pole. Punane tähendab ainult käimasolevat või järgmist tundi.
+**Põhjus:** kasutaja peab kohe nägema, et vaatab tänast päeva. Ühel värvil on üks tähendus.
+**Alternatiivid:** Figma `main-view--*--empty` vaade, kus tunnita tänasel päeval äärist pole.
+**Allikas või eeldus:** autori otsus; kõrvalekalle Figmast.
+
+## 2026-12-02 – Käimasolev tund nimekirjas ilma edenemisribata
+
+**Otsus:** päeva tulbas on käimasolev tund `lesson-card--next` (punane raam), edenemisriba on ainult suures kaardis.
+**Põhjus:** sama info kaks korda kõrvuti lisab müra; märksõna „rahulik".
+**Alternatiivid:** Figma `day-column` komponent, kus käimasoleva tunni kaardis on ka riba.
+**Allikas või eeldus:** autori otsus; moodboard.
+
+## 2026-12-02 – Vahemikust väljas päev
+
+**Otsus:** kui valitud päev on väljaspool laaditud andmeid, näitab päeva tulp „Selle päeva andmeid pole laaditud", mitte „Tunde pole".
+**Põhjus:** „Tunde pole" võiks eksitada: tunnid võivad olla, lihtsalt laadimata.
+**Alternatiivid:** nooled peatuvad vahemiku piiril; „Tunde pole" nagu Figmas.
+**Allikas või eeldus:** andmed on vahemikus eelmise kuu 1. kuupäevast kuni 3 kuud ette (`npm run fetch-data`).
+
+## 2026-12-02 – Täna/Homme ja nooled töötavad, Nädal ja Kuu passiivsed
+
+**Otsus:** Täna, Homme ja kuupäeva nooled töötavad. Valitud päev on URL-is (`#paev=`). Nädal ja Kuu on nähtavad, aga `aria-disabled`.
+**Põhjus:** päris andmetega on päevade vahel liikumine vajalik. Nädala ja kuu vaated on Figmas olemas, kuid koodis veel tegemata. Nupud jäävad nähtavaks, et paigutus vastaks Figmale.
+**Alternatiivid:** Nädal ja Kuu peita; kõik vaated korraga teha.
+**Allikas või eeldus:** 10.11 otsus (nooled ära) on sellega asendatud, sest nüüd on andmed ka teiste päevade kohta.
+
 ## Lõplikud otsused:
 
 - Värvid:
@@ -132,3 +174,5 @@ Uuendus 2.12: tunniplaani andmetes on 12.11 mõlema tunni ruum nüüd Arvutilabo
 4. Foundation lehel korrastas AI samuti paigutust ja märkuseid.
 
 5. Pooled komponendid tegin ise harjutamise mõtttes, pooled tegi AI.
+
+6. Claude Code: tegi Figma kujunduse järgi `index.html`, `main.css` ja `main.js`, andmete laadimise skripti, sünkroonis Figma ja koodi (vaatenupu padding, suurtähed) ning kontrollis lehte brauseris. Otsused (olekud, värvide tähendus, vahemik, andmete laadimise viis) tegin mina.

@@ -31,7 +31,7 @@ Kõik väärtused on CSS-muutujatena failis [src/styles/tokens.css](../src/style
 | ------------------------------ | --------- | ----------------------------------------------------------------------------------------------- |
 | `--color-surface-page`         | gray-100  | Lehe taust                                                                                      |
 | `--color-surface-card`         | white     | Päis, kaardid, tunni rida (mobiilis kõik, desktopis järgmine tund), noolenupud desktopis, hover |
-| `--color-surface-card-muted`   | gray-50   | Tunni rida desktopis; hover valgel taustal olevatel nuppudel                                    |
+| `--color-surface-card-muted`   | gray-50   | Tavaline tunnikaart päeva tulbas; hover valgel taustal olevatel nuppudel                        |
 | `--color-text-primary`         | gray-800  | Põhitekst, pealkirjad, ikoonid                                                                  |
 | `--color-text-secondary`       | gray-600  | Lisainfo: lõpuaeg, ainekood, ruum ja õppejõud loendis, nädal, kooli nimi                        |
 | `--color-text-accent`          | red-600   | Järgmise tunni kellaaeg                                                                         |
@@ -67,15 +67,16 @@ Arvutatud värvikoodide põhjal (WCAG 2.2 AA: tekst 4,5:1, juhtelemendi piir ja 
 Suuruste skaala: `--font-size-xs` 12, `-sm` 14, `-base` 16, `-lg` 20, `-xl` 24, `-2xl` 32, `-3xl` 48 (koodis rem).
 Kaalud: `--font-weight-regular` 400, `-semibold` 600, `-bold` 700.
 
-| Stiil Figmas   | Suuruse token     | Mobiil | Desktop | Kaalu token                  | Reavahe | Kus                                               |
-| -------------- | ----------------- | ------ | ------- | ---------------------------- | ------- | ------------------------------------------------- |
-| Display/md     | `--display-size`  | 32     | 48      | `--heading-weight` (700)     | 1.2     | Järgmise tunni kellaaeg                           |
-| Headline/md    | `--headline-size` | 20     | 32      | `--heading-weight` (700)     | 1.2     | Järgmise tunni aine nimi                          |
-| Title/md       | `--title-size`    | 20     | 24      | `--heading-weight` (700)     | 1.2     | „Minu tunniplaan" (`h1`), „Tänased tunnid" (`h2`) |
-| Body/md        | `--body-size-md`  | 16     | 16      | `--body-weight` (400)        | 1.4     | Õppejõud kaardil                                  |
-| Body/md-strong | `--body-size-md`  | 16     | 16      | `--body-weight-strong` (600) | 1.4     | Kuupäev, „Ruum", aine nimi ja algusaeg loendis    |
-| Body/sm        | `--body-size-sm`  | 14     | 14      | `--body-weight` (400)        | 1.4     | Lõpuaeg, lisainfo, nädal, ruumisilt               |
-| Label/md       | `--label-size`    | 12     | 14      | `--label-weight` (600)       | 1.2     | Vaatenupud, rühm, silt, „Järgmine tund"           |
+| Stiil Figmas | Suuruse token     | Mobiil | Desktop | Kaalu token              | Reavahe | Kus                      |
+| ------------ | ----------------- | ------ | ------- | ------------------------ | ------- | ------------------------ |
+| Display/md   | `--display-size`  | 32     | 48      | `--heading-weight` (700) | 1.2     | Järgmise tunni kellaaeg  |
+| Headline/md  | `--headline-size` | 20     | 32      | `--heading-weight` (700) | 1.2     | Järgmise tunni aine nimi |
+
+| Body/md | `--body-size-md` | 16 | 16 | `--body-weight` (400) | 1.4 | Õppejõud kaardil |
+| Title/md | `--title-size` | 20 | 24 | `--heading-weight` (700) | 1.2 | „Minu tunniplaan" (`h1`) |
+| Body/md-strong | `--body-size-md` | 16 | 16 | `--body-weight-strong` (600) | 1.4 | Kuupäev, „Ruum", päeva nimi, tunnikaardi aeg ja aine nimi |
+| Body/sm | `--body-size-sm` | 14 | 14 | `--body-weight` (400) | 1.4 | Nädal, kuupäev tulbas, ruum · õppejõud, „Tunde pole" |
+| Label/md | `--label-size` | 12 | 14 | `--label-weight` (600) | 1.2 | Vaatenupud, rühm, silt, „Järgmine tund" |
 
 Reavahe tokenid: `--line-height-heading` 1.2 ja `--line-height-body` 1.4.
 Mobiilis muutuvad ainult viited (`@media (width < 40em)` failis `tokens.css`), komponendid fondisuurusi ise üle ei kirjuta.
@@ -99,35 +100,39 @@ Ikoonide mõõduks kasutatakse samuti vahesid: 20 px (`--space-5`) ja 16 px (`--
 
 ## Raadiused
 
-| Muutuja         | Väärtus | Kasutus                                           |
-| --------------- | ------- | ------------------------------------------------- |
-| `--radius-sm`   | 8 px    | Vaateriba ja -nupud, ikoonnupud, ruumisilt        |
-| `--radius-md`   | 16 px   | Tunni rida                                        |
-| `--radius-lg`   | 24 px   | Järgmise tunni kaart, päevaloendi kaart desktopis |
-| `--radius-full` | 999 px  | Silt „Täna", rühmanupp                            |
+| Muutuja         | Väärtus | Kasutus                                         |
+| --------------- | ------- | ----------------------------------------------- |
+| `--radius-sm`   | 8 px    | Vaateriba ja -nupud, ikoonnupud, ruumisilt      |
+| `--radius-md`   | 16 px   | Tunnikaart (`lesson-card`)                      |
+| `--radius-lg`   | 24 px   | Järgmise tunni kaart, päeva tulp (`day-column`) |
+| `--radius-full` | 999 px  | Silt „Täna", rühmanupp                          |
 
 ## Mõõdud ilma tokenita
 
 Nende jaoks tokenit pole, väärtused on otse failis `main.css`.
 
-| Väärtus        | Kus                                                |
-| -------------- | -------------------------------------------------- |
-| 1 px           | Kaardi eraldusjoon                                 |
-| 1.5 px         | Rühmanupu piir, puuduva ruumi katkendjoon          |
-| 2 px           | Järgmise tunni raam, fookusääris ja selle nihe     |
-| 4 px           | Päise ülaserv                                      |
-| 2.75rem (44)   | Ikoonnupud, rühmanupu miinimumkõrgus               |
-| 3rem (48)      | Vaateriba miinimumkõrgus                           |
-| 4rem (64)      | Tunni rea ajaveerg                                 |
-| 23.75rem (380) | Vaateriba laius desktopis                          |
-| 27.5rem (440)  | Kuupäevariba laius, kaartide algne laius desktopis |
+| Väärtus          | Kus                                                          |
+| ---------------- | ------------------------------------------------------------ |
+| Väärtus          | Kus                                                          |
+| ---------------- | ------------------------------------------------------------ |
+| 1 px             | Kaardi ja päeva tulba eraldusjoon                            |
+| 1.5 px           | Rühmanupu piir, ruumisildi piir (täis- või katkendjoon)      |
+| 2 px             | Järgmise tunni raam, tänase päeva ääris, fookusääris ja nihe |
+| 4 px             | Päise ülaserv                                                |
+| 0.375rem (6)     | Edenemisriba kõrgus                                          |
+| 2.75rem (44)     | Ikoonnupud, rühmanupu miinimumkõrgus                         |
+| 3rem (48)        | Vaateriba miinimumkõrgus                                     |
+| 23.75rem (380)   | Vaateriba laius desktopis                                    |
+| 25rem (400)      | Päeva tulba algne laius desktopis                            |
+| 27.5rem (440)    | Kuupäevariba ja järgmise tunni kaardi algne laius desktopis  |
+| 35rem (560)      | Päeva tulba laius, kui suurt kaarti pole                     |
 
 ## Paigutus
 
 Mobiil on esimene. Üks murdepunkt: **40em (640 px)**, komponentides `min-width: 40em`, tokenites `width < 40em`.
 
-- **Mobiil:** päises on pealkiri ja rühm ühel real, nende all kuupäevariba ja vaated. Kaart ja päevaloend on üksteise all. Ainekoodi ja kooli nime ei kuvata.
-- **Desktop:** päises on kooli nimi ja pealkiri, vaated ja rühm (kitsamal laiusel murduvad kahele reale). Kuupäevariba on põhialal. Kaart ja päevaloend on kõrvuti, kui mõlemale mahub 440 px, muidu üksteise all.
+- **Mobiil:** päises on pealkiri ja rühm ühel real, nende all kuupäevariba ja vaated. Kaart ja päevatulp on üksteise all. Ainekoodi ja kooli nime ei kuvata.
+- **Desktop:** päises on kooli nimi ja pealkiri, vaated ja rühm (kitsamal laiusel murduvad kahele reale). Kuupäevariba on põhialal. Järgmise tunni kaart ja päeva tulp on kõrvuti, kui mõlemale mahub (440 + 400 px), muidu üksteise all. Kui kaarti pole (tunnid läbi, muu päev, tunde pole), on päeva tulp 560 px laiune.
 - 320 px laiusel ei tohi midagi üle joosta.
 
 ## Komponendid
@@ -139,6 +144,7 @@ Osad: `header__brand`, `header__school` (ainult desktop), `header__title` (`h1`)
 ### Vaated (`view-tabs`, `view-tab`)
 
 `<nav aria-label="Vaade">` nelja võrdse laiusega nupuga: Täna, Homme, Nädal, Kuu. `view-tab--active` on punane ja saab `aria-current="page"`. Hover: aktiivsel `--color-action-primary-hover`, teistel `--color-surface-card`. Nupu külgpadding --space-2 kõikjal, Figma ja kood on sünkroonis.
+Täna ja Homme töötavad (aktiivne on see, mis vastab valitud päevale; muul päeval pole ükski aktiivne). Nädal ja Kuu on praegu passiivsed: `aria-disabled="true"`, ilma hover'ita.
 
 ### Rühma valik (`group-select`)
 
@@ -146,7 +152,7 @@ Osad: `header__brand`, `header__school` (ainult desktop), `header__title` (`h1`)
 
 ### Kuupäevariba (`date-nav`)
 
-Osad: `date-nav__prev`, `date-nav__date`, `date-nav__day`, `date-nav__week`, `date-nav__next`. Lehel on kaks koopiat (`header__date-nav` mobiilis, `main__date-nav` desktopis), korraga on nähtav üks. Nupud praegu staatilised.
+Osad: `date-nav__prev`, `date-nav__date`, `date-nav__day`, `date-nav__week`, `date-nav__next`. Lehel on kaks koopiat (`header__date-nav` mobiilis, `main__date-nav` desktopis), korraga on nähtav üks.Nooled liiguvad päeva kaupa. Valitud päev on URL-is (`#paev=2026-11-12`), nii et link ja brauseri tagasi-nupp töötavad.
 
 ### Ikoonnupp (`icon-button`)
 
@@ -154,7 +160,12 @@ Ruut 44 × 44 px, alati `aria-label` („Eelmine päev", „Järgmine päev"). T
 
 ### Järgmise tunni kaart (`next-lesson-card`)
 
-Valge kaart: silt „Järgmine tund" (`h2`) ja `badge`, kellaaeg (`__time`), aine nimi (`__name`, `h3`), ainekood (`__code`, ainult desktop), eraldusjoon, ruum ja õppejõud ikoonidega. Punane on ainult kellaaeg. Sisu on staatiline.
+Valge kaart: silt „Järgmine tund" (`h2`) ja `badge`, kellaaeg Valge kaart ainult tänasel päeval, kui tund käib või järgmine tund pole veel alanud. Muul juhul kaarti ei näidata.
+
+- `status=current`: silt „Käimasolev tund" + edenemisriba.
+- `status=next`: silt „Järgmine tund", ribata.
+
+Osad: silt (`__badge`, `h2`, `badge` stiilis), kellaaeg (`__time`, punane), aine nimi (`__name`, `h3`), ainekood (`__code`, ainult desktop), edenemisriba, eraldusjoon, ruum (`room-tag`) ja õppejõud ikoonidega.
 
 ### Silt (`badge`)
 
@@ -162,19 +173,40 @@ Rohelise taustaga olekusilt „Täna".
 
 ### Ruumisilt (`room-tag`)
 
-`room-tag--missing`: katkendjoon ja tekst „tunniplaanis märkimata". Määratud ruumiga variant on Figmas, kuid koodis pole seda veel vaja olnud: tunniplaanis on 12.11 ruumid märkimata.
+- `room-tag--set`: täisjoon, ruumi nimi (Body/md-strong).
+- `room-tag--missing`: katkendjoon, tekst „tunniplaanis märkimata" (Body/sm, hall).
 
-### Päevaloend (`day-list`)
+Tunnikaardil kuvatakse puuduv ruum tekstina „Ruum märkimata".
 
-Pealkiri „Tänased tunnid" (`h2`), tundide arv ja loend `ol.day-list__items`. Desktopis valge kaart, mobiilis ilma taustata.
+### Edenemisriba (`progress-bar`)
 
-### Tunni rida (`lesson-row`)
+Käimasoleva tunni edenemine. Täidis (`__fill`, `--color-action-primary`) näitab tunnist möödunud osa, ülejäänu on `--color-status-today`. Laius arvutatakse algus- ja lõpuajast ning uueneb kord minutis. Ekraanilugejale `role="progressbar"` ja protsent („62% tunnist möödunud").
 
-`li` kahe osaga: `lesson-row__time` (`__start`, `__end`) ja `lesson-row__content` (`__name` ehk `h3`, `__meta`). Lisainfo: „ainekood · ruum · õppejõud", mobiilis ilma ainekoodita. `lesson-row--next` saab 2 px punase raami ja punase algusaja.
+### Päeva tulp (`day-column`)
+
+Valge kaart: päis (`__head`: päeva nimi `__day` ehk `h2`, silt `__badge`, kuupäev `__date`) ja tunnid (`__lessons`, `ol`).
+
+- `day-column--today`: tänasel päeval alati silt „Täna" ja 2 px roheline ääris (`--color-status-today`), ka siis, kui tunde pole.
+- Tundideta päeval „Tunde pole" (`__empty`).
+- Väljaspool laaditud andmete vahemikku „Selle päeva andmeid pole laaditud".
+
+### Tunnikaart (`lesson-card`)
+
+Kompaktne kaart päeva tulbas: aeg (`__time`), aine nimi (`__name`, `h3`), „ruum · õppejõud" (`__meta`).
+
+- Vaikimisi hall taust (`--color-surface-card-muted`).
+- `lesson-card--next`: valge taust, 2 px punane raam, punane aeg. Kasutatakse käimasoleva või järgmise tunni jaoks.
+- Ainekoodi tulbas ei kuvata.
 
 ### Ikoonid
 
 Joonikoonid Figmast, inline SVG, `stroke="currentColor"`, `aria-hidden="true"`. Kasutusel: nool vasakule, paremale ja alla, asukoht, inimene.
+
+## Värvide tähendus
+
+- **Roheline** (`--color-status-today`) = täna: silt „Täna", tänase päeva ääris, edenemisriba ülejäänud osa.
+- **Punane** (`--color-border-accent`, `--color-text-accent`) = käimasolev või järgmine tund: kaardi kellaaeg, tunnikaardi raam ja aeg, edenemisriba täidis.
+- Punast ei kasutata muul otstarbel (v.a päise ülaserv, aktiivne vaatenupp ja fookus).
 
 ## Üldised reeglid
 
