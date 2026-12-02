@@ -46,7 +46,7 @@
       <nav class="view-tabs" aria-label="Vaade">
         <button class="view-tab view-tab--active" type="button" data-view="today" aria-current="page">Täna</button>
         <button class="view-tab" type="button" data-view="tomorrow">Homme</button>
-        <button class="view-tab" type="button" aria-disabled="true">Nädal</button>
+        <button class="view-tab" type="button" data-view="week">Nädal</button>
         <button class="view-tab" type="button" aria-disabled="true">Kuu</button>
       </nav>
     </header>
@@ -69,9 +69,9 @@
         </button>
       </div>
 
-      <div class="main__content">
-        <p class="main__status" data-field="status" role="status">Laadin tunniplaani…</p>
+      <p class="main__status" data-field="status" role="status">Laadin tunniplaani…</p>
 
+      <div class="main__content">
         <section class="next-lesson-card" aria-labelledby="next-lesson-title" hidden>
           <div class="next-lesson-card__head">
             <h2 class="badge next-lesson-card__badge" id="next-lesson-title" data-field="card-label">Järgmine tund</h2>
@@ -118,6 +118,8 @@
           <p class="day-column__empty" data-field="day-empty" hidden></p>
         </section>
       </div>
+
+      <div class="week" data-field="week" hidden></div>
     </main>
 
     <template id="lesson-card-template">
@@ -127,7 +129,24 @@
         </p>
         <h3 class="lesson-card__name" data-field="name"></h3>
         <p class="lesson-card__meta" data-field="meta"></p>
+        <div class="progress-bar" role="progressbar" aria-label="Tunnist möödunud" aria-valuemin="0" aria-valuemax="100" data-field="progress" hidden>
+          <div class="progress-bar__fill"></div>
+        </div>
       </li>
+    </template>
+
+    <template id="day-column-template">
+      <section class="day-column week__day">
+        <div class="day-column__head">
+          <div class="day-column__title">
+            <h2 class="day-column__day" data-field="day-name"></h2>
+            <span class="badge day-column__badge" data-field="day-badge" hidden>Täna</span>
+          </div>
+          <p class="day-column__date"><time data-field="day-date"></time></p>
+        </div>
+        <ol class="day-column__lessons" role="list" data-field="day-lessons"></ol>
+        <p class="day-column__empty" data-field="day-empty" hidden></p>
+      </section>
     </template>
 
     <script src="src/main.js" defer></script>

@@ -374,6 +374,7 @@ button {
 
 .day-column__title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
 }
@@ -406,7 +407,8 @@ button {
   background: var(--color-surface-card-muted);
 }
 
-.lesson-card--next {
+.lesson-card--next,
+.lesson-card--current {
   border: 2px solid var(--color-border-accent);
   background: var(--color-surface-card);
 }
@@ -417,7 +419,8 @@ button {
   font-weight: var(--body-weight-strong);
 }
 
-.lesson-card--next .lesson-card__time {
+.lesson-card--next .lesson-card__time,
+.lesson-card--current .lesson-card__time {
   color: var(--color-text-accent);
 }
 
@@ -430,6 +433,33 @@ button {
   color: var(--color-text-secondary);
   font-size: var(--body-size-sm);
   overflow-wrap: anywhere;
+}
+
+/* --- Week ---------------------------------------------------------------- */
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Mobile: a day without lessons is a thin row (day-column state=collapsed). */
+.day-column--collapsed {
+  gap: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-card-muted);
+}
+
+.day-column--collapsed .day-column__head {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.day-column--collapsed .day-column__day {
+  color: var(--color-text-secondary);
+}
+
+.day-column--collapsed .day-column__empty {
+  display: none;
 }
 
 /* --- Desktop ------------------------------------------------------------- */
@@ -495,12 +525,50 @@ button {
     flex: 1 1 27.5rem;
   }
 
-  .day-column {
+  .main__content .day-column {
     flex: 1 1 25rem;
   }
 
   /* Without the big card the day column keeps the Figma width (560 px). */
   .next-lesson-card[hidden] + .day-column {
     flex: 0 1 35rem;
+  }
+}
+
+
+/* --- Week: 7 columns only where they fit (narrower screens use the list) --- */
+@media (min-width: 75em) {
+  .week {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .week__day {
+    flex: 1 1 0;
+  }
+
+  /* Weekend without lessons is narrow, as in Figma (120 px). */
+  .week__day--narrow {
+    flex: 0 0 7.5rem;
+  }
+
+  /* Columns show empty days in full (day-column state=empty). */
+  .day-column--collapsed {
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--color-surface-card);
+  }
+
+  .day-column--collapsed .day-column__head {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .day-column--collapsed .day-column__day {
+    color: var(--color-text-primary);
+  }
+
+  .day-column--collapsed .day-column__empty {
+    display: block;
   }
 }

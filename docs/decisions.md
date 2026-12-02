@@ -129,6 +129,34 @@ Suunas A oli tundinde vahel märgitud ka vahetunni aeg. Suunda B ma seda hetkel 
 **Alternatiivid:** Nädal ja Kuu peita; kõik vaated korraga teha.
 **Allikas või eeldus:** 10.11 otsus (nooled ära) on sellega asendatud, sest nüüd on andmed ka teiste päevade kohta.
 
+## 2026-12-02 – Nädala vaade 7 veeruna alates 1200 px
+
+**Otsus:** nädal on 7 veeruna alates 75em (1200 px). Kitsamal ekraanil on päevad üksteise all (mobiili paigutus).
+**Põhjus:** 1024 px juures jääks tunnikaardi sisu ~81 px laiuseks ja ainenimed („Tagarakenduste") murduksid keset sõna. Figma kujundus on tehtud 1280 px peale.
+**Alternatiivid:** sama murdepunkt mis mujal (40em / 640 px); 7 veergu alates 640 px koos külgsuunas kerimisega.
+**Allikas või eeldus:** Figma `main-view--week-desktop` (1280 px); kontroll brauseris 1024, 1200 ja 1280 px laiusel.
+
+## 2026-12-02 – Nädalavahetus kitsas ainult tunnita
+
+**Otsus:** laupäev ja pühapäev on 120 px laiused ainult siis, kui neil pole tunde. Tunniga nädalavahetuse päev on sama lai kui E–R.
+**Põhjus:** andmetes on ka laupäevaseid tunde (nt 28.11 Graafilise disaini alused). 120 px veerus jääks tunnikaardi sisu ~72 px ja tekst murduks iga paari tähe järel.
+**Alternatiivid:** alati kitsas, nagu Figmas.
+**Allikas või eeldus:** `src/data/timetable.json`; Figma `main-view--week-desktop`.
+
+## 2026-12-02 – Tühi päev mobiilis õhukese reana
+
+**Otsus:** nädala vaates on tunnita päev mobiilis õhuke hall rida ilma „Tunde pole" tekstita (`day-column--collapsed`). Laial ekraanil on see tavaline veerg tekstiga „Tunde pole".
+**Põhjus:** mobiilis on oluline kiiresti tundidega päevadeni jõuda. Tühjad päevad on näha, aga ei võta ruumi.
+**Alternatiivid:** tühjad päevad välja jätta; kõik päevad täismõõdus.
+**Allikas või eeldus:** Figma `main-view--week-mobile`, `day-column` `state=collapsed`.
+
+## 2026-12-02 – Nädala vaates käimasolev tund koos ribaga
+
+**Otsus:** nädala vaates on tänase päeva käimasolev tund `lesson-card--current` (punane raam + edenemisriba), järgmine tund `lesson-card--next`.
+**Põhjus:** nädala vaates pole suurt kaarti, seega on riba ainus koht, kus edenemine näha on.
+**Alternatiivid:** nagu päevavaates, ilma ribata.
+**Allikas või eeldus:** Figma `main-view--week-desktop`; täiendab 02.12 otsust „Käimasolev tund nimekirjas ilma edenemisribata", mis kehtib ainult päevavaates.
+
 ## Lõplikud otsused:
 
 - Värvid:

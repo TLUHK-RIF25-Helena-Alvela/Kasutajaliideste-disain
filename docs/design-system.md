@@ -113,8 +113,6 @@ Nende jaoks tokenit pole, väärtused on otse failis `main.css`.
 
 | Väärtus          | Kus                                                          |
 | ---------------- | ------------------------------------------------------------ |
-| Väärtus          | Kus                                                          |
-| ---------------- | ------------------------------------------------------------ |
 | 1 px             | Kaardi ja päeva tulba eraldusjoon                            |
 | 1.5 px           | Rühmanupu piir, ruumisildi piir (täis- või katkendjoon)      |
 | 2 px             | Järgmise tunni raam, tänase päeva ääris, fookusääris ja nihe |
@@ -122,6 +120,8 @@ Nende jaoks tokenit pole, väärtused on otse failis `main.css`.
 | 0.375rem (6)     | Edenemisriba kõrgus                                          |
 | 2.75rem (44)     | Ikoonnupud, rühmanupu miinimumkõrgus                         |
 | 3rem (48)        | Vaateriba miinimumkõrgus                                     |
+| 7.5rem (120)     | Nädala vaates tunnita laupäeva ja pühapäeva veerg            |
+| 75em (1200)      | Nädala vaate murdepunkt: alates sellest 7 veergu             |
 | 23.75rem (380)   | Vaateriba laius desktopis                                    |
 | 25rem (400)      | Päeva tulba algne laius desktopis                            |
 | 27.5rem (440)    | Kuupäevariba ja järgmise tunni kaardi algne laius desktopis  |
@@ -129,11 +129,19 @@ Nende jaoks tokenit pole, väärtused on otse failis `main.css`.
 
 ## Paigutus
 
-Mobiil on esimene. Üks murdepunkt: **40em (640 px)**, komponentides `min-width: 40em`, tokenites `width < 40em`.
+Mobiil on esimene. Põhimurdepunkt on **40em (640 px)**: komponentides `min-width: 40em`, tokenites `width < 40em`. Nädala vaatel on lisaks **75em (1200 px)**, sest 7 veergu mahub alles sellest laiusest (kitsamas veerus murduvad ainenimed keset sõna).
+
+**Päeva vaade**
 
 - **Mobiil:** päises on pealkiri ja rühm ühel real, nende all kuupäevariba ja vaated. Kaart ja päevatulp on üksteise all. Ainekoodi ja kooli nime ei kuvata.
 - **Desktop:** päises on kooli nimi ja pealkiri, vaated ja rühm (kitsamal laiusel murduvad kahele reale). Kuupäevariba on põhialal. Järgmise tunni kaart ja päeva tulp on kõrvuti, kui mõlemale mahub (440 + 400 px), muidu üksteise all. Kui kaarti pole (tunnid läbi, muu päev, tunde pole), on päeva tulp 560 px laiune.
 - 320 px laiusel ei tohi midagi üle joosta.
+
+**Nädala vaade**
+
+- **Alla 1200 px:** päevad üksteise all, tunnita päev on õhuke rida.
+- **Alates 1200 px:** 7 veergu (E–P), tühi päev on tavaline veerg tekstiga „Tunde pole". Esmaspäevast reedeni on veerud võrdse laiusega, tunnita laupäev ja pühapäev 120 px. Tunniga nädalavahetuse päev on sama lai kui teised.
+- Päeva tundide arv pole piiratud: veerg kasvab sisu järgi.
 
 ## Komponendid
 
@@ -144,7 +152,7 @@ Osad: `header__brand`, `header__school` (ainult desktop), `header__title` (`h1`)
 ### Vaated (`view-tabs`, `view-tab`)
 
 `<nav aria-label="Vaade">` nelja võrdse laiusega nupuga: Täna, Homme, Nädal, Kuu. `view-tab--active` on punane ja saab `aria-current="page"`. Hover: aktiivsel `--color-action-primary-hover`, teistel `--color-surface-card`. Nupu külgpadding --space-2 kõikjal, Figma ja kood on sünkroonis.
-Täna ja Homme töötavad (aktiivne on see, mis vastab valitud päevale; muul päeval pole ükski aktiivne). Nädal ja Kuu on praegu passiivsed: `aria-disabled="true"`, ilma hover'ita.
+Täna ja Homme avavad päevavaate (aktiivne on see, mis vastab valitud päevale; muul päeval pole ükski aktiivne). Nädal avab parajasti vaadatava päeva nädala ja on nädala vaates aktiivne. Kuu on praegu passiivne: `aria-disabled="true"`, ilma hover'ita.
 
 ### Rühma valik (`group-select`)
 
@@ -152,7 +160,12 @@ Täna ja Homme töötavad (aktiivne on see, mis vastab valitud päevale; muul p�
 
 ### Kuupäevariba (`date-nav`)
 
-Osad: `date-nav__prev`, `date-nav__date`, `date-nav__day`, `date-nav__week`, `date-nav__next`. Lehel on kaks koopiat (`header__date-nav` mobiilis, `main__date-nav` desktopis), korraga on nähtav üks.Nooled liiguvad päeva kaupa. Valitud päev on URL-is (`#paev=2026-11-12`), nii et link ja brauseri tagasi-nupp töötavad.
+Osad: `date-nav__prev`, `date-nav__date`, `date-nav__day`, `date-nav__week`, `date-nav__next`. Lehel on kaks koopiat (`header__date-nav` mobiilis, `main__date-nav` desktopis), korraga on nähtav üks.
+
+- **Päevavaade:** „Neljapäev, 12. november" ja „46. nädal". Nooled liiguvad päeva kaupa, URL `#paev=2026-11-12`.
+- **Nädala vaade:** desktopis „9.–15. november 2026", mobiilis „9.–15. november" (nagu Figmas), all „46. nädal". Üle kuu piiri „30. november – 6. detsember". Nooled liiguvad nädala kaupa, URL `#nadal=2026-11-09` (esmaspäev). Noolte `aria-label` on „Eelmine nädal" ja „Järgmine nädal".
+
+Link ja brauseri tagasi-nupp töötavad mõlemas vaates.
 
 ### Ikoonnupp (`icon-button`)
 
@@ -160,7 +173,7 @@ Ruut 44 × 44 px, alati `aria-label` („Eelmine päev", „Järgmine päev"). T
 
 ### Järgmise tunni kaart (`next-lesson-card`)
 
-Valge kaart: silt „Järgmine tund" (`h2`) ja `badge`, kellaaeg Valge kaart ainult tänasel päeval, kui tund käib või järgmine tund pole veel alanud. Muul juhul kaarti ei näidata.
+Valge kaart ainult tänasel päeval, kui tund käib või järgmine tund pole veel alanud. Muul juhul kaarti ei näidata.
 
 - `status=current`: silt „Käimasolev tund" + edenemisriba.
 - `status=next`: silt „Järgmine tund", ribata.
@@ -190,13 +203,21 @@ Valge kaart: päis (`__head`: päeva nimi `__day` ehk `h2`, silt `__badge`, kuup
 - Tundideta päeval „Tunde pole" (`__empty`).
 - Väljaspool laaditud andmete vahemikku „Selle päeva andmeid pole laaditud".
 
+- `day-column--collapsed` (nädala vaade, tunnita päev): alla 1200 px õhuke hall rida (`--color-surface-card-muted`, polster `--space-2` / `--space-3`, päeva nimi hall, ilma „Tunde pole" tekstita). Alates 1200 px tavaline veerg tekstiga „Tunde pole". Tänane tunnita päev saab ka õhukese reana sildi „Täna" ja rohelise äärise.
+- `week__day` / `week__day--narrow`: päeva tulp nädala veerus; `--narrow` = tunnita laupäev või pühapäev (120 px).
+
 ### Tunnikaart (`lesson-card`)
 
-Kompaktne kaart päeva tulbas: aeg (`__time`), aine nimi (`__name`, `h3`), „ruum · õppejõud" (`__meta`).
-
 - Vaikimisi hall taust (`--color-surface-card-muted`).
-- `lesson-card--next`: valge taust, 2 px punane raam, punane aeg. Kasutatakse käimasoleva või järgmise tunni jaoks.
+- `lesson-card--next`: valge taust, 2 px punane raam, punane aeg. Päevavaates käimasoleva või järgmise tunni jaoks, nädala vaates järgmise tunni jaoks.
+- `lesson-card--current`: nagu `--next`, lisaks edenemisriba. Ainult nädala vaates, sest päevavaates näitab riba suur kaart.
 - Ainekoodi tulbas ei kuvata.
+
+### Nädal (`week`)
+
+Seitse `day-column` tulpa (E–P), mis tulevad mallist `#day-column-template`. Iga tulp on `<section>`, mille pealkiri on päeva nimi (`h2`).
+
+Kui osa nädalast on väljaspool laaditud andmeid, näitab lehe ülaosas teade (`main__status`) „Osa selle nädala päevi on väljaspool laaditud andmeid." ja päeva tulbas on „Andmeid pole laaditud". Kogu nädal väljaspool: „Selle nädala andmeid pole laaditud."
 
 ### Ikoonid
 
