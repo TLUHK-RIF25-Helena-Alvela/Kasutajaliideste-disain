@@ -34,6 +34,19 @@ button {
   cursor: pointer;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-border-accent);
   outline-offset: 2px;
@@ -86,7 +99,6 @@ button {
   font-size: var(--label-size);
   font-weight: var(--label-weight);
   line-height: var(--line-height-heading);
-  text-transform: uppercase;
 }
 
 /* The base surface is already surface-card, so hover uses the muted variant. */
@@ -166,17 +178,20 @@ button {
 .view-tab {
   flex: 1 1 0;
   min-width: 0;
-  padding: var(--space-3) var(--space-1);
+  padding: var(--space-3) var(--space-2);
   border-radius: var(--radius-sm);
   background: transparent;
   font-size: var(--label-size);
   font-weight: var(--label-weight);
   line-height: var(--line-height-heading);
   text-align: center;
-  text-transform: uppercase;
 }
 
-.view-tab:hover {
+.view-tab[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.view-tab:not(.view-tab--active, [aria-disabled="true"]):hover {
   background: var(--color-surface-card);
 }
 
@@ -203,6 +218,24 @@ button {
   gap: var(--space-6);
 }
 
+/* --- Status message (loading / error) ------------------------------------ */
+.main__status {
+  color: var(--color-text-secondary);
+  font-size: var(--body-size-sm);
+}
+
+/* --- Badge --------------------------------------------------------------- */
+.badge {
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-status-today);
+  color: var(--color-text-primary);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--line-height-heading);
+}
+
 /* --- Next lesson card ---------------------------------------------------- */
 .next-lesson-card {
   display: flex;
@@ -219,25 +252,6 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-}
-
-.next-lesson-card__label {
-  color: var(--color-text-secondary);
-  font-size: var(--label-size);
-  font-weight: var(--label-weight);
-  line-height: var(--line-height-heading);
-  text-transform: uppercase;
-}
-
-.badge {
-  flex: none;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-full);
-  background: var(--color-status-today);
-  font-size: var(--label-size);
-  font-weight: var(--label-weight);
-  line-height: var(--line-height-heading);
-  text-transform: uppercase;
 }
 
 .next-lesson-card__main {
@@ -292,6 +306,7 @@ button {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  overflow-wrap: anywhere;
 }
 
 .next-lesson-card__icon {
@@ -300,104 +315,248 @@ button {
   height: var(--space-5);
 }
 
+/* --- Progress bar -------------------------------------------------------- */
+.progress-bar {
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-status-today);
+}
+
+.progress-bar__fill {
+  width: 0;
+  height: 0.375rem;
+  border-radius: var(--radius-full);
+  background: var(--color-action-primary);
+}
+
+/* --- Room tag ------------------------------------------------------------ */
 .room-tag {
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-sm);
-  font-size: var(--body-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.room-tag--set {
+  border: 1.5px solid var(--color-border-subtle);
+  font-weight: var(--body-weight-strong);
 }
 
 .room-tag--missing {
   border: 1.5px dashed var(--color-border-subtle);
   color: var(--color-text-secondary);
+  font-size: var(--body-size-sm);
 }
 
-/* --- Day list ------------------------------------------------------------ */
-.day-list {
+/* --- Day column ---------------------------------------------------------- */
+.day-column {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   min-width: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
 }
 
-.day-list__head {
+.day-column--today {
+  border: 2px solid var(--color-status-today);
+}
+
+.day-column__head {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.day-column__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
 }
 
-.day-list__title {
-  font-family: var(--heading-font-family);
-  font-size: var(--title-size);
-  font-weight: var(--heading-weight);
-  line-height: var(--line-height-heading);
+.day-column__day {
+  font-size: var(--body-size-md);
+  font-weight: var(--body-weight-strong);
 }
 
-.day-list__count {
-  flex: none;
+.day-column__date,
+.day-column__empty {
   color: var(--color-text-secondary);
   font-size: var(--body-size-sm);
 }
 
-.day-list__items {
+.day-column__lessons {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   list-style: none;
 }
 
-.lesson-row {
+/* --- Lesson card --------------------------------------------------------- */
+.lesson-card {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
   border-radius: var(--radius-md);
+  background: var(--color-surface-card-muted);
+}
+
+.lesson-card--next,
+.lesson-card--current {
+  border: 2px solid var(--color-border-accent);
   background: var(--color-surface-card);
 }
 
-.lesson-row--next {
-  border: 2px solid var(--color-border-accent);
-}
-
-.lesson-row__time {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: var(--space-1);
-  width: 4rem;
-}
-
-.lesson-row__start {
+.lesson-card__time,
+.lesson-card__name {
+  font-size: var(--body-size-md);
   font-weight: var(--body-weight-strong);
 }
 
-.lesson-row--next .lesson-row__start {
+.lesson-card--next .lesson-card__time,
+.lesson-card--current .lesson-card__time {
   color: var(--color-text-accent);
 }
 
-.lesson-row__end,
-.lesson-row__meta {
-  color: var(--color-text-secondary);
-  font-size: var(--body-size-sm);
-}
-
-.lesson-row__content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.lesson-row__name {
-  font-size: var(--body-size-md);
-  font-weight: var(--body-weight-strong);
+.lesson-card__name {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
 
-.lesson-row__code {
+.lesson-card__meta {
+  color: var(--color-text-secondary);
+  font-size: var(--body-size-sm);
+  overflow-wrap: anywhere;
+}
+
+/* --- Week ---------------------------------------------------------------- */
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Mobile: a day without lessons is a thin row (day-column state=collapsed). */
+.day-column--collapsed {
+  gap: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-card-muted);
+}
+
+.day-column--collapsed .day-column__head {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.day-column--collapsed .day-column__day {
+  color: var(--color-text-secondary);
+}
+
+.day-column--collapsed .day-column__empty {
   display: none;
+}
+
+/* --- Month (mobile first: calendar-cell grid + selected day below) ------- */
+.main__month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+}
+
+.month__weekdays,
+.month__week {
+  display: flex;
+}
+
+.month__weekday {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--line-height-heading);
+  text-align: center;
+}
+
+.month__weekday-long {
+  display: none;
+}
+
+.month__day {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Mobile day (Figma calendar-cell, 44 x 44). */
+.calendar-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 2.75rem;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+button.calendar-cell:hover {
+  background: var(--color-surface-card-muted);
+}
+
+.calendar-cell__number {
+  font-size: var(--body-size-md);
+  line-height: var(--line-height-body);
+}
+
+.calendar-cell__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: var(--radius-full);
+  background: var(--color-action-primary);
+}
+
+.calendar-cell--outside .calendar-cell__number {
+  color: var(--color-text-secondary);
+}
+
+.calendar-cell--today,
+button.calendar-cell--today:hover {
+  background: var(--color-status-today);
+}
+
+.calendar-cell--today .calendar-cell__dot {
+  background: var(--color-text-primary);
+}
+
+.calendar-cell--selected,
+button.calendar-cell--selected:hover {
+  background: var(--color-action-secondary);
+}
+
+/* Today stays green also when it is the selected day. */
+.calendar-cell--today.calendar-cell--selected {
+  background: var(--color-status-today);
+}
+
+.calendar-cell--today .calendar-cell__number,
+.calendar-cell--selected .calendar-cell__number {
+  font-weight: var(--body-weight-strong);
 }
 
 /* --- Desktop ------------------------------------------------------------- */
@@ -419,8 +578,7 @@ button {
     display: block;
   }
 
-  .group-select__prefix,
-  .lesson-row__code {
+  .group-select__prefix {
     display: inline;
   }
 
@@ -451,10 +609,6 @@ button {
     order: 1;
   }
 
-  .view-tab {
-    padding-inline: var(--space-2);
-  }
-
   .main {
     padding: var(--space-8);
   }
@@ -464,23 +618,149 @@ button {
     align-items: flex-start;
   }
 
-  .next-lesson-card,
-  .day-list {
+  .next-lesson-card {
     flex: 1 1 27.5rem;
   }
 
-  .day-list {
-    gap: var(--space-4);
-    padding: var(--space-6);
-    border-radius: var(--radius-lg);
+  .main__content .day-column {
+    flex: 1 1 25rem;
+  }
+
+  /* Without the big card the day column keeps the Figma width (560 px). */
+  .next-lesson-card[hidden] + .day-column {
+    flex: 0 1 35rem;
+  }
+}
+
+
+/* --- Week: 7 columns only where they fit (narrower screens use the list) --- */
+@media (min-width: 75em) {
+  .week {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .week__day {
+    flex: 1 1 0;
+  }
+
+  /* Weekend without lessons is narrow, as in Figma (120 px). */
+  .week__day--narrow {
+    flex: 0 0 7.5rem;
+  }
+
+  /* Columns show empty days in full (day-column state=empty). */
+  .day-column--collapsed {
+    gap: var(--space-3);
+    padding: var(--space-3);
     background: var(--color-surface-card);
   }
 
-  .lesson-row {
-    background: var(--color-surface-card-muted);
+  .day-column--collapsed .day-column__head {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-subtle);
   }
 
-  .lesson-row--next {
-    background: var(--color-surface-card);
+  .day-column--collapsed .day-column__day {
+    color: var(--color-text-primary);
   }
+
+  .day-column--collapsed .day-column__empty {
+    display: block;
+  }
+}
+
+/* --- Month: desktop grid (Figma calendar-day + lesson-chip) ---------------- */
+@media (min-width: 75em) {
+  .month {
+    gap: var(--space-2);
+    padding: 0;
+    background: transparent;
+  }
+
+  .month__weekdays,
+  .month__week {
+    gap: var(--space-2);
+  }
+
+  .month__weekday {
+    text-align: left;
+  }
+
+  .month__weekday-long {
+    display: inline;
+  }
+
+  .month__weekday-short {
+    display: none;
+  }
+
+  /* The selected day opens the day view on desktop, so the panel is mobile only. */
+  .main__selected-day {
+    display: none;
+  }
+}
+
+.calendar-day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  min-height: 6.75rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-card);
+  text-align: left;
+}
+
+button.calendar-day:hover {
+  background: var(--color-surface-card-muted);
+}
+
+.calendar-day--today {
+  border: 2px solid var(--color-status-today);
+}
+
+.calendar-day--outside {
+  background: var(--color-surface-card-muted);
+}
+
+.calendar-day__number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--line-height-heading);
+}
+
+.calendar-day--today .calendar-day__number {
+  background: var(--color-status-today);
+}
+
+.calendar-day--outside .calendar-day__number {
+  color: var(--color-text-secondary);
+}
+
+.lesson-chip,
+.calendar-day__more {
+  overflow: hidden;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--body-size-sm);
+  line-height: var(--line-height-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lesson-chip {
+  background: var(--color-action-secondary);
+}
+
+.lesson-chip--next {
+  background: var(--color-action-primary);
+  color: var(--color-text-on-action);
 }

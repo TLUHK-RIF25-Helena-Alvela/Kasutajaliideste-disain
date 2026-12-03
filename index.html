@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Minu tunniplaan – 12. november 2026 – TLÜ Haapsalu kolledž</title>
+    <title>Minu tunniplaan – TLÜ Haapsalu kolledž</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" />
@@ -44,10 +44,10 @@
       </div>
 
       <nav class="view-tabs" aria-label="Vaade">
-        <button class="view-tab view-tab--active" type="button" aria-current="page">Täna</button>
-        <button class="view-tab" type="button">Homme</button>
-        <button class="view-tab" type="button">Nädal</button>
-        <button class="view-tab" type="button">Kuu</button>
+        <button class="view-tab view-tab--active" type="button" data-view="today" aria-current="page">Täna</button>
+        <button class="view-tab" type="button" data-view="tomorrow">Homme</button>
+        <button class="view-tab" type="button" data-view="week">Nädal</button>
+        <button class="view-tab" type="button" data-view="month">Kuu</button>
       </nav>
     </header>
 
@@ -69,18 +69,22 @@
         </button>
       </div>
 
+      <p class="main__status" data-field="status" role="status">Laadin tunniplaani…</p>
+
       <div class="main__content">
-        <section class="next-lesson-card" aria-labelledby="next-lesson-title">
+        <section class="next-lesson-card" aria-labelledby="next-lesson-title" hidden>
           <div class="next-lesson-card__head">
-            <h2 class="next-lesson-card__label" id="next-lesson-title">Järgmine tund</h2>
-            <span class="badge">Täna</span>
+            <h2 class="badge next-lesson-card__badge" id="next-lesson-title" data-field="card-label">Järgmine tund</h2>
           </div>
           <div class="next-lesson-card__main">
             <p class="next-lesson-card__time">
-              <time datetime="2026-11-12T10:00">10:00</time> – <time datetime="2026-11-12T13:15">13:15</time>
+              <time data-field="card-start"></time> – <time data-field="card-end"></time>
             </p>
-            <h3 class="next-lesson-card__name">Veebiraamistike rakendamine</h3>
-            <p class="next-lesson-card__code">HKI5122.HK</p>
+            <h3 class="next-lesson-card__name" data-field="card-name"></h3>
+            <p class="next-lesson-card__code" data-field="card-code"></p>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-label="Tunnist möödunud" aria-valuemin="0" aria-valuemax="100" data-field="card-progress" hidden>
+            <div class="progress-bar__fill"></div>
           </div>
           <div class="next-lesson-card__details">
             <p class="next-lesson-card__room">
@@ -89,47 +93,68 @@
                 <path d="M12.5 8.33333C12.5 9.71404 11.3807 10.8333 10 10.8333C8.61929 10.8333 7.5 9.71404 7.5 8.33333C7.5 6.95262 8.61929 5.83333 10 5.83333C11.3807 5.83333 12.5 6.95262 12.5 8.33333Z" />
               </svg>
               <span class="next-lesson-card__room-label">Ruum</span>
-              <span class="room-tag room-tag--missing">tunniplaanis märkimata</span>
+              <span class="room-tag" data-field="card-room"></span>
             </p>
-            <p class="next-lesson-card__teacher">
+            <p class="next-lesson-card__teacher" data-field="card-teacher-row">
               <svg class="next-lesson-card__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M13.3333 6.66667C13.3333 8.50762 11.8409 10 10 10C8.15905 10 6.66667 8.50762 6.66667 6.66667C6.66667 4.82572 8.15905 3.33333 10 3.33333C11.8409 3.33333 13.3333 4.82572 13.3333 6.66667Z" />
                 <path d="M3.33333 17.5C3.33333 15.7319 4.03571 14.0362 5.28595 12.786C6.5362 11.5357 8.23189 10.8333 10 10.8333C11.7681 10.8333 13.4638 11.5357 14.714 12.786C15.9643 14.0362 16.6667 15.7319 16.6667 17.5" />
               </svg>
-              <span>Juho Kalberg</span>
+              <span class="visually-hidden">Õppejõud: </span>
+              <span data-field="card-teacher"></span>
             </p>
           </div>
         </section>
 
-        <section class="day-list" aria-labelledby="day-list-title">
-          <div class="day-list__head">
-            <h2 class="day-list__title" id="day-list-title">Tänased tunnid</h2>
-            <p class="day-list__count">2 tundi</p>
+        <section class="day-column" aria-labelledby="day-column-title" hidden>
+          <div class="day-column__head">
+            <div class="day-column__title">
+              <h2 class="day-column__day" id="day-column-title" data-field="day-name"></h2>
+              <span class="badge day-column__badge" data-field="day-badge" hidden>Täna</span>
+            </div>
+            <p class="day-column__date"><time data-field="day-date"></time></p>
           </div>
-          <ol class="day-list__items" role="list">
-            <li class="lesson-row lesson-row--next">
-              <p class="lesson-row__time">
-                <time class="lesson-row__start" datetime="2026-11-12T10:00">10:00</time>
-                <time class="lesson-row__end" datetime="2026-11-12T13:15">13:15</time>
-              </p>
-              <div class="lesson-row__content">
-                <h3 class="lesson-row__name">Veebiraamistike rakendamine</h3>
-                <p class="lesson-row__meta"><span class="lesson-row__code">HKI5122.HK · </span>Ruum märkimata · Juho Kalberg</p>
-              </div>
-            </li>
-            <li class="lesson-row">
-              <p class="lesson-row__time">
-                <time class="lesson-row__start" datetime="2026-11-12T14:15">14:15</time>
-                <time class="lesson-row__end" datetime="2026-11-12T17:30">17:30</time>
-              </p>
-              <div class="lesson-row__content">
-                <h3 class="lesson-row__name">Kasutajaliidese disain</h3>
-                <p class="lesson-row__meta"><span class="lesson-row__code">HKI5120.HK · </span>Ruum märkimata · Juho Kalberg</p>
-              </div>
-            </li>
-          </ol>
+          <ol class="day-column__lessons" role="list" data-field="day-lessons"></ol>
+          <p class="day-column__empty" data-field="day-empty" hidden></p>
         </section>
       </div>
+
+      <div class="week" data-field="week" hidden></div>
+
+      <div class="main__month" data-field="month-view" hidden>
+        <div class="month" data-field="month"></div>
+        <div class="main__selected-day" data-field="selected-day"></div>
+      </div>
     </main>
+
+    <template id="lesson-card-template">
+      <li class="lesson-card day-column__lesson">
+        <p class="lesson-card__time">
+          <time data-field="start"></time> – <time data-field="end"></time>
+        </p>
+        <h3 class="lesson-card__name" data-field="name"></h3>
+        <p class="lesson-card__meta" data-field="meta"></p>
+        <div class="progress-bar" role="progressbar" aria-label="Tunnist möödunud" aria-valuemin="0" aria-valuemax="100" data-field="progress" hidden>
+          <div class="progress-bar__fill"></div>
+        </div>
+      </li>
+    </template>
+
+    <template id="day-column-template">
+      <section class="day-column week__day">
+        <div class="day-column__head">
+          <div class="day-column__title">
+            <h2 class="day-column__day" data-field="day-name"></h2>
+            <span class="badge day-column__badge" data-field="day-badge" hidden>Täna</span>
+          </div>
+          <p class="day-column__date"><time data-field="day-date"></time></p>
+        </div>
+        <ol class="day-column__lessons" role="list" data-field="day-lessons"></ol>
+        <p class="day-column__empty" data-field="day-empty" hidden></p>
+      </section>
+    </template>
+
+    <script src="src/main.js" defer></script>
+
   </body>
 </html>
