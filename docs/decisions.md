@@ -186,6 +186,54 @@ Muudetud 2026-12-02: Nädal töötab (URL `#nadal=`). Muudetud 2026-12-03: Kuu t
 **Alternatiivid:** valitud olek kirjutab tänase üle (helehall).
 **Allikas või eeldus:** Figmas pole tänase ja valitud päeva koosolekut.
 
+## 2026-12-03 – Päeva vaate neli olekut
+
+**Otsus:** päeva vaatel on neli olekut: tund käib → kaart „Käimasolev tund" + edenemisriba; tund pole veel alanud → kaart „Järgmine tund"; tunnid läbi → suurt kaarti pole, päeva tunnid on hallid; tunde pole → tekst „Tunde pole", tänasel päeval silt „Täna". Nimekirja tunnikaartidelt eemaldati silt „Järgmine tund" ja tekst „Käimas · veel …".
+**Põhjus:** tundus üleliigne, progressi riba tundus intuitiivsem ja lihtsam.
+**Alternatiivid:** värvidega eraldamine.
+**Allikas või eeldus:** Figma vaated `main-view--*`; täpsustab 02.12 otsuseid „Päeva vaade päris andmetega, olek kella järgi" ja „Käimasolev tund nimekirjas ilma edenemisribata".
+**AI kasutus:** Claude Code tegi olekud koodis ja kontrollisin neid `?aeg=` parameetriga brauseris.
+
+## 2026-12-03 – Värvide tähendus
+
+**Otsus:** roheline = täna (silt „Täna", tänase päeva ääris, kuu vaates tänase päeva lahter); punane = käimasolev või järgmine tund; helehall = valitud päev (mobiili kuu vaade). Rohelisel taustal on number ja tekst tume (`--color-text-primary`).
+**Põhjus:** ühel värvil üks tähendus. Tume tekst rohelisel annab kontrastiks 5,87:1, hall tekst ainult 3,53:1 (WCAG 2.2 AA nõuab 4,5:1).
+**Alternatiivid:** teised värvid.
+**Allikas või eeldus:** `docs/design-system.md` kontrastitabel; 02.12 „Tänane päev alati rohelise äärisega", 03.12 „Tänane päev on kuu vaates alati roheline".
+**AI kasutus:** Claude Code arvutas kontrastid värvikoodide põhjal.
+
+## 2026-12-03 – Kuu vaates kuni 3 tundi päevas
+
+**Otsus:** desktopi kuu vaates on päeva lahtris kuni 3 tunnikiipi, ülejäänud on kokku võetud tekstiks „+N veel".
+**Põhjus:** Kuuvaates ühel päeval max 3 tundi, sest rohkem ei mahu ja üldjuhul ka pole. Kui peaks olema, siis tuleb +1.
+**Alternatiivid:** Kõik ära mahutada
+**Allikas või eeldus:** Figma `main-view--month-desktop`, `calendar-day`.
+**AI kasutus:** Claude Code tegi koodis.
+
+## 2026-12-03 – Suurtähed eemaldatud (Figma → kood)
+
+**Otsus:** tekstistiil Label/md on Figmas ilma suurtähtedeta (Case: None). Koodist eemaldati `text-transform: uppercase` (vaatenupud, silt, rühmavalik).
+**Põhjus:** loetavus ja rahulikum üldpilt (vt „Lõplikud otsused" → Font).
+**Alternatiivid:** suurtähed alles, nagu enne.
+**Allikas või eeldus:** Figma tekstistiil Label/md; commit `0f5d625`.
+**AI kasutus:** muutsin ise Figmas; Claude Code eemaldas reeglid koodist.
+
+## 2026-12-03 – Kasutajatesti meetod
+
+**Otsus:** kvalitatiivne test, testija mõtleb valjusti. 3–5 üliõpilast, iga testija teeb ülesanded mobiilis ja arvutis. Test toimub kooli sessil.
+**Põhjus:** kvalitatiivne ja mõtle-valjusti annab ülevaate, mida testija mõtleb, kui mingeid toiminguid sooritab. 3-4 testijat võiks olla optimaalne, et saada ülevaade, kas asi on toimiv. Kursusekaaslastega saan kohtuda alles sessil.
+**Alternatiivid:** Lihtsalt kasuta ja räägi, mida teed. Pole etteantud ülesandeid.
+**Allikas või eeldus:** `docs/user-test.md`.
+**AI kasutus:** Vormistus ja user-test faili koostamine.
+
+## 2026-12-03 – Figma ja koodi ühendus: Claude Code + Figma MCP
+
+**Otsus:** Figma ja kood on ühendatud Claude Code'i ja Figma ametliku MCP serveriga (`.mcp.json` repos).
+**Põhjus:** Õppejõu nõue, et töötab mõlemas suunas (Figma → kood ja kood → Figma) ühes kohas; commitid ja Figma versioonid on tõend.
+**Alternatiivid:** Tokens Studio + GitHub (ainult tokenid, mitte komponendid ja vaated); Figma Code Connect (seob komponendid koodiga, aga ei muuda Figmat).
+**Allikas või eeldus:** `docs/figma-code-sync.md`.
+**AI kasutus:** Claude Code tegi sünkroonimise ja kirjutas `figma-code-sync.md` mustandi.
+
 ## Lõplikud otsused:
 
 - Värvid:
@@ -230,6 +278,18 @@ Uuendus 2.12: tunniplaani andmetes on 12.11 mõlema tunni ruum nüüd Arvutilabo
 
 4. Foundation lehel korrastas AI samuti paigutust ja märkuseid.
 
-5. Pooled komponendid tegin ise harjutamise mõtttes, pooled tegi AI.
+5. Tegin päeva vaate ja navigatsiooni komponendid ise, Ülejäänud lasin teha AI-l juhiste järgi. Jooksvalt parandasin ja muutsin ise. Näiteks progressi riba värvi, siltide asukohta ja värvi jms.
 
 6. Claude Code: tegi Figma kujunduse järgi `index.html`, `main.css` ja `main.js`, andmete laadimise skripti, sünkroonis Figma ja koodi (vaatenupu padding, suurtähed) ning kontrollis lehte brauseris. Otsused (olekud, värvide tähendus, vahemik, andmete laadimise viis) tegin mina.
+
+7. Claude (Cowork, Figma MCP): tegi kuu ja nädala vaated minu juhiste järgi.
+
+8. Minu otsused ja muudatused:
+
+- Tänase päeva ümber rohline raam, ka siis kui tunde pole, sildi kirja stiil ja värv.
+- Nädalavaates L ja P väiksemad, kuna mulle tundub, et selline muster annab paremini klassikalise päeviku vaadet edasi.
+- Lisasin ja eemaldasin Käimas oleva loengu sildi, kuna see tundus üleliigne, progressi riba tundus intuitiivsem ja lihtsam.
+- Kalendri vaates tänase ja valitud päeva erisus, täna on roheline, mis järlgib igas vaates sama mustrit.
+- Kuuvaates ühel päeval max 3 tundi, sest rohkem ei mahu ja üldjuhul ka pole. Kui peaks olema, siis tuleb +1.
+
+- Kasutajatesti edasi lükkamine ja meetod ning küsimused.

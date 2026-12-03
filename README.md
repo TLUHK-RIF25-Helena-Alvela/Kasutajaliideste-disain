@@ -8,6 +8,13 @@ TLÜ Haapsalu kolledži tunniplaani uus kasutajaliides (kujundussuund B): RIF 2 
 
 [Figma kujundus: Tunniplaan – Süsteem](https://www.figma.com/design/fvD0NG5egR90XVHLFoBEui/Tunniplaan---S%C3%BCsteem?node-id=30-85)
 
+**Avaldatud leht:** https://tluhk-rif25-helena-alvela.github.io/Kasutajaliideste-disain/
+
+Leht näitab olekut seadme kella järgi. Kindla aja proovimiseks lisa aadressile `?aeg=`, nt [12.11 kell 12:00 (tund käib)](https://tluhk-rif25-helena-alvela.github.io/Kasutajaliideste-disain/?aeg=2026-11-12T12:00). Rohkem näiteid on osas [Testimine](#testimine).
+
+- Kasutajatest: [docs/user-test.md](docs/user-test.md)
+- Figma ja koodi sünkroonimine: [docs/figma-code-sync.md](docs/figma-code-sync.md)
+
 ## Käivitamine
 
 Vaja on [Node.js](https://nodejs.org/)-i (koos npm-iga).
