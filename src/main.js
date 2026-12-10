@@ -6,6 +6,7 @@
   'use strict';
 
   const DATA_URL = 'src/data/timetable.json';
+  const SUBJECTS_URL = 'src/data/subjects.json';
   const REFRESH_MS = 60 * 1000;
   const ROOM_MISSING_TAG = 'tunniplaanis märkimata';
   const ROOM_MISSING_META = 'Ruum märkimata';
@@ -132,6 +133,7 @@
   // --- Data -----------------------------------------------------------------
 
   let timetable = null;
+  let subjects = {}; // experiment: course descriptions by code (src/data/subjects.json)
 
   const lessonsOn = (date) => timetable.lessons.filter((lesson) => lesson.date === date);
   const inRange = (date) => date >= timetable.from && date <= timetable.to;
@@ -222,6 +224,13 @@
         const bar = $('progress', item);
         bar.hidden = !isCurrent;
         if (isCurrent) setProgress(bar, percentDone(lesson, minutesNow));
+        const subjectButton = $('subject-button', item);
+        const hasSubject = Boolean(lesson.code && subjects[lesson.code]);
+        subjectButton.hidden = !hasSubject;
+        if (hasSubject) {
+          subjectButton.dataset.code = lesson.code;
+          subjectButton.setAttribute('aria-label', `Aine tutvustus: ${lesson.subject}`);
+        }
         return item;
       })
     );
@@ -389,7 +398,7 @@
     return button;
   }
 
-  function renderSelectedDay(today) {
+  function renderSelectedDay(today, minutesNow) {
     const panel = $('selected-day');
     const template = document.getElementById('day-column-template');
     const column = template.content.firstElementChild.cloneNode(true);
@@ -397,13 +406,15 @@
     column.classList.add('selected-day');
     $('day-name', column).id = 'selected-day-title';
     column.setAttribute('aria-labelledby', 'selected-day-title');
-    // Mobile month view: all lessons are grey cards (no highlight).
+    // Mobile month view: as in the week view, today's running lesson has the bar, the next one a red frame.
+    const isToday = selectedDay === today;
+    const lessons = lessonsOn(selectedDay);
     fillColumn(column, selectedDay, {
-      isToday: selectedDay === today,
-      lessons: lessonsOn(selectedDay),
-      highlight: null,
-      showProgress: false,
-      minutesNow: 0,
+      isToday,
+      lessons,
+      highlight: isToday ? featuredLesson(lessons, minutesNow) : null,
+      showProgress: true,
+      minutesNow,
       emptyText: inRange(selectedDay) ? TEXT_NO_LESSONS : TEXT_NO_DATA_DAY,
     });
     panel.replaceChildren(column);
@@ -469,7 +480,7 @@
     }
 
     month.replaceChildren(weekdays, ...rows);
-    if (!isDesktop) renderSelectedDay(today);
+    if (!isDesktop) renderSelectedDay(today, minutesNow);
     setRangeStatus(monthDays, 'Selle kuu andmeid pole laaditud.', 'Osa selle kuu päevi on väljaspool laaditud andmeid.');
   }
 
@@ -495,6 +506,47 @@
       $('status').hidden = true;
       renderDay(route.date, today, minutesNow);
     }
+  }
+
+  // --- Subject card (experiment) ----------------------------------------------
+
+  const subjectDialog = document.querySelector('.subject-card');
+  let subjectOpenerCode = null;
+
+  function openSubjectCard(code) {
+    const subject = subjects[code];
+    if (!subject) return;
+    subjectOpenerCode = code;
+    $('subject-name', subjectDialog).textContent = subject.name;
+    $('subject-meta', subjectDialog).textContent = `${subject.code} · ${subject.credits} EAP · ${subject.assessment}`;
+    $('subject-aim', subjectDialog).textContent = subject.aim;
+    $('subject-summary', subjectDialog).replaceChildren(
+      ...subject.summary.map((text) => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        return paragraph;
+      })
+    );
+    $('subject-link', subjectDialog).href = subject.source;
+    subjectDialog.showModal();
+  }
+
+  function bindSubjectCard() {
+    // Buttons are re-created on every render, so listen on the document.
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('.lesson-card__subject-button');
+      if (button) openSubjectCard(button.dataset.code);
+    });
+    $('subject-close', subjectDialog).addEventListener('click', () => subjectDialog.close());
+    // A click on the backdrop (outside the card) closes the dialog.
+    subjectDialog.addEventListener('click', (event) => {
+      if (event.target === subjectDialog) subjectDialog.close();
+    });
+    // The minute refresh may have replaced the opener, so return focus to a matching button.
+    subjectDialog.addEventListener('close', () => {
+      const opener = document.querySelector(`.lesson-card__subject-button[data-code="${subjectOpenerCode}"]:not([hidden])`);
+      opener?.focus();
+    });
   }
 
   // --- Events ---------------------------------------------------------------
@@ -532,9 +584,17 @@
   async function init() {
     const status = $('status');
     bindEvents();
+    bindSubjectCard();
     try {
-      const response = await fetch(DATA_URL, { cache: 'no-cache' });
+      const [response, subjectData] = await Promise.all([
+        fetch(DATA_URL, { cache: 'no-cache' }),
+        // Optional: without subjects.json the timetable still works, only without the subject card.
+        fetch(SUBJECTS_URL, { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
+      ]);
       if (!response.ok) throw new Error(String(response.status));
+      subjects = subjectData?.subjects || {};
       timetable = await response.json();
       status.hidden = true;
       render();

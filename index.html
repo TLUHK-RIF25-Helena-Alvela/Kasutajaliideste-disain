@@ -137,8 +137,35 @@
         <div class="progress-bar" role="progressbar" aria-label="Tunnist möödunud" aria-valuemin="0" aria-valuemax="100" data-field="progress" hidden>
           <div class="progress-bar__fill"></div>
         </div>
+        <button class="lesson-card__subject-button" type="button" data-field="subject-button" aria-haspopup="dialog" hidden>Aine tutvustus</button>
       </li>
     </template>
+
+    <!-- Experiment: subject card with the course description from TLÜ ÕIS (src/data/subjects.json). -->
+    <dialog class="subject-card" aria-labelledby="subject-card-title">
+      <div class="subject-card__head">
+        <div class="subject-card__heading">
+          <h2 class="subject-card__name" id="subject-card-title" data-field="subject-name"></h2>
+          <p class="subject-card__code" data-field="subject-meta"></p>
+        </div>
+        <button class="icon-button subject-card__close" type="button" aria-label="Sulge" data-field="subject-close">
+          <svg class="icon-button__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M15 5L5 15M5 5L15 15" />
+          </svg>
+        </button>
+      </div>
+      <section class="subject-card__section" aria-labelledby="subject-card-aim">
+        <h3 class="subject-card__label" id="subject-card-aim">Eesmärk</h3>
+        <p class="subject-card__text" data-field="subject-aim"></p>
+      </section>
+      <section class="subject-card__section" aria-labelledby="subject-card-summary">
+        <h3 class="subject-card__label" id="subject-card-summary">Lühikirjeldus</h3>
+        <div class="subject-card__text" data-field="subject-summary"></div>
+      </section>
+      <p class="subject-card__source">
+        <a class="subject-card__link" data-field="subject-link" href="" target="_blank" rel="noopener">Ainekaart ÕIS-is<span class="visually-hidden"> (avaneb uues aknas)</span></a>
+      </p>
+    </dialog>
 
     <template id="day-column-template">
       <section class="day-column week__day">

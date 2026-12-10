@@ -234,6 +234,22 @@ Muudetud 2026-12-02: Nädal töötab (URL `#nadal=`). Muudetud 2026-12-03: Kuu t
 **Allikas või eeldus:** `docs/figma-code-sync.md`.
 **AI kasutus:** Claude Code tegi sünkroonimise ja kirjutas `figma-code-sync.md` mustandi.
 
+## 2026-12-10 – Katse: ainekaart (haru `experiment/subject-card`)
+
+**Otsus:** katsena on tunnikaardil nupp „Aine tutvustus", mis avab dialoogi ainekaardiga: aine nimi, kood, EAP, kontrollivorm, eesmärk, lühikirjeldus ja link ÕIS-i. Andmed on ainult ühe aine kohta (Kasutajaliidese disain, HKI5120.HK), failis `src/data/subjects.json`. Teistel ainetel nuppu pole. Nupp on päeva ja nädala nimekirjas ning mobiili kuu vaates valitud päeva all (desktopi kuu vaate kiipides mitte, sealt viib klõps päeva vaatesse). Figmas: komponent `subject-card` (device = desktop · mobile), `lesson-card` omadus `subject`, ikoon `icon/x` ja näidisvaade `main-view--mobile--subject-card`. Katse on eraldi harus, põhiharu ja avalik leht ei muutu.
+**Põhjus:** näidata õppejõule, kuidas minu töövoog AI-ga töötab: minu prompt → AI küsib täpsustusi → AI näitab plaani → mina kinnitan → AI teeb ja kontrollib → mina otsustan. [TÄIENDA: kas ainekaart on tudengile vajalik ja kas see jääb lahendusse]
+**Alternatiivid:** terve tunnikaart klõpsatav (klaviatuuri ja ekraanilugejaga ebaselgem kui eraldi nupp); ainekaart Figmas enne koodi (tavapärane töövoog, seekord jäeti ära); kõik ained korraga (rohkem käsitsi kopeeritud teksti, mida tuleb kontrollida).
+**Allikas või eeldus:** ainekaart ÕIS-is https://ois2.tlu.ee/tluois/aine/HKI5120.HK (loetud 10.12.2026), eesmärk ja lühikirjeldus sõna-sõnalt. Kõrvalekalle: brief ainekaarti ei nõua ja Figmas seda komponenti pole.
+**AI kasutus:** Claude Code küsis täpsustavad küsimused (koht, aine, sisu, tõendus), näitas plaani ja ootas kinnitust, luges ainekaardi ÕIS-ist, tegi haru, andmefaili, dialoogi, nupu ja stiilid ning kontrollis brauseris 320 ja 1280 px laiusel (klaviatuur: Enter avab, Esc sulgeb, fookus läheb nupule tagasi). Valikud (ainult kood, eraldi haru, see aine, eesmärk ja lühikirjeldus) tegin mina.
+
+## 2026-12-10 – Kuu vaates valitud päeva tunnid nagu nädala vaates
+
+**Otsus:** mobiili kuu vaates on valitud päeva all tänase päeva käimasolev tund punase raami ja edenemisribaga (`lesson-card--current`), järgmine tund punase raamiga (`lesson-card--next`). Muul päeval on kaardid hallid. Nupp „Aine tutvustus" on ka seal.
+**Põhjus:** [TÄIENDA]
+**Alternatiivid:** kõik kaardid hallid ilma esiletõstuta (varasem lahendus, Figma `main-view--month-mobile`).
+**Allikas või eeldus:** asendab 03.12 kirjelduse „valitud päeva tunnid hallid ilma punase esiletõstuta" (`design-system.md`). Figma näidises on valitud 26.11, mis pole täna, seega jääb see hall.
+**AI kasutus:** Claude Code muutis koodi ja kontrollis brauseris 320 px laiusel.
+
 ## Lõplikud otsused:
 
 - Värvid:

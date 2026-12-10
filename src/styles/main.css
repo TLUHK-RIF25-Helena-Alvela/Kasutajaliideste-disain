@@ -435,6 +435,97 @@ button {
   overflow-wrap: anywhere;
 }
 
+/* Experiment: opens the subject card (only for subjects in subjects.json). */
+.lesson-card__subject-button {
+  align-self: flex-start;
+  margin-top: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-card);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--line-height-heading);
+}
+
+.lesson-card__subject-button:hover {
+  background: var(--color-action-secondary);
+}
+
+/* --- Subject card (experiment) ------------------------------------------- */
+.subject-card {
+  width: min(100% - 2 * var(--space-4), 40rem);
+  max-height: calc(100% - 2 * var(--space-4));
+  margin: auto;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 40em) {
+  .subject-card {
+    padding: var(--space-6);
+  }
+}
+
+.subject-card::backdrop {
+  background: color-mix(in srgb, var(--color-text-primary) 60%, transparent);
+}
+
+.subject-card__head {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.subject-card__name {
+  font-size: var(--title-size);
+  font-weight: var(--heading-weight);
+  line-height: var(--line-height-heading);
+}
+
+.subject-card__code {
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--body-size-sm);
+}
+
+.subject-card__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.subject-card__label {
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: var(--line-height-heading);
+}
+
+.subject-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-size: var(--body-size-md);
+  line-height: var(--line-height-body);
+}
+
+.subject-card__source {
+  margin-top: var(--space-6);
+  font-size: var(--body-size-sm);
+}
+
+.subject-card__link {
+  color: var(--color-text-accent);
+  font-weight: var(--body-weight-strong);
+}
+
 /* --- Week ---------------------------------------------------------------- */
 .week {
   display: flex;

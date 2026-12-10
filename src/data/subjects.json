@@ -1,0 +1,17 @@
+{
+  "retrieved": "2026-12-10",
+  "subjects": {
+    "HKI5120.HK": {
+      "name": "Kasutajaliidese disain",
+      "code": "HKI5120.HK",
+      "credits": "6",
+      "assessment": "eksam",
+      "aim": "Eesmärk on anda üliõpilastele põhjalikud teadmised kasutajaliidese disaini põhimõtetest ja tööprotsessist ning arendada oskusi luua funktsionaalseid, visuaalselt atraktiivseid ja juurdepääsetavusega arvestavaid kasutajaliideseid. Kursus toetab kogemuste omandamist interaktiivsete, kõrge detailsusega prototüüpide loomiseks.",
+      "summary": [
+        "Õppeaine keskendub kasutajaliidese (UI) disaini põhimõtetele ja tööprotsessile, tutvustades disaini heuristikuid, disainimustreid ning graafilise ja ligipääsetava disaini põhimõtteid. Kursusel käsitletakse disainisüsteemide loomist ja kasutamist, sealhulgas kasutajaliidese komponentide komplekti (UI kit) koostamist. Õppijad omandavad oskused interaktiivsete ja kõrge detailsusega prototüüpide loomiseks ning analüüsivad disainimustreid ja tumemustreid ning nende mõju kasutajakogemusele.",
+        "Samuti käsitletakse kasutajakogemuse ja juurdepääsetavuse aspekte, tagades, et loodud kasutajaliidesed on nii funktsionaalsed kui ka visuaalselt atraktiivsed. Kursuse praktiline osa toetab disaini tööriistade kasutamise oskuse kujunemist."
+      ],
+      "source": "https://ois2.tlu.ee/tluois/aine/HKI5120.HK"
+    }
+  }
+}
