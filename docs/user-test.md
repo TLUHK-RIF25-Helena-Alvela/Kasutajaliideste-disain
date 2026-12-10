@@ -50,3 +50,31 @@ Mida jälgin: kas edenemisriba ilma tekstita („Käimasolev tund“ + riba) on 
 [LINK](https://tluhk-rif25-helena-alvela.github.io/Kasutajaliideste-disain/?aeg=2026-11-12T09:00#kuu=2026-11)
 
 > „Kuuvaates mobiilis, kas saad aru, mis päev täna on. Vali üks päev, millal on sul RIF 2 tudengina tunnid, mis tunnid sel päeval on."
+
+**Üldised küsimused ja arvamused. Mida muudaksid? MIs meeldis, mis ei meeldinud? Mis tekitas segadust või raskusi?**
+
+**1. RIF2 tudeng**
+
+Vastused:
+
+1. 10:00 – 13:15 Veebiraamistike rakendamine Arvutilabor 203 · Juho Kalberg (10 = väga lihtne)
+2. Kui on kell 12:00 siis tund kestab veel 1h 15min ja peale seda algab kell 14:15 Kasutajaliidese disaini tund (10 = väga lihtne)
+3. Selgelt on aru saada, mis päev täna kalendrivaates on. Järgmine päev millal mul on tunnid on 10. detsember ja tunnid sellel päeval on veebiraamistike rakendamine ja kasutajaliidese disain (10 = väga lihtne)
+
+**2. RIF2 tudeng**
+
+Vastused:
+
+1. 10:00 – 13:15 Veebiraamistike rakendamine Arvutilabor 203 Pigem lihtne.
+2. Osa tundi on veel ees. Tasub minna kohale, kui veel pole. Arusaadav.
+3. Tänane päev on selgelt eristuv.
+
+Meelids progressbar. Mobiilis kuu vaates olles käimasoleval tunnil võiks olla ka märgis juures.
+
+**4. Koolitusel osaleja**
+
+Vastused:
+
+1. Silt on juures - "Järgmine tund". Väga lihtsaslt mõistetav, et Veebiraamistike rakendamine ruumis 203. Suured kirjad. (10)
+2. Käimasolev tund on tähistatud, aga ajaliselt peab avutama, kaua veel jäänud võib olla. Visuaalselt on aru saada, et üle poole on toimunud. Järgmise tunni leidmisega läks hetk aega, et aru saada, mis see kõrval olev väli näitab.
+3. Mobiilist täppidega päevad märgistavad tunde. Sellega on hästi aru saada, mis päevadel koolis peab olema.
